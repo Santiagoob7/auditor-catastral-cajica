@@ -30,14 +30,14 @@ def render_auditor_predio(df: pd.DataFrame):
         ).strip()
 
     with bcol2:
-        # Casos emblemáticos pre-seleccionados para demostración en vivo
+        # Casos emblemáticos pre-seleccionados para demostración en vivo (100% reales en el dataset)
         casos_emblematicos = {
             "--- Seleccionar caso de demostración ---": None,
-            "Caso 1: Campesino Chuntame (Reclasificado a Campestre, Alza +450%)": "2512600000000CHU0000000000050000",
-            "Caso 2: Pequeño Productor Canelón (Violación Límite Ley 1995)": "2512600000000CAN0000000000030000",
-            "Caso 3: Inconsistencia Física Calahorra (Área construida > Terreno)": "2512600000000CAL0000000000120000",
-            "Caso 4: Parcela Río Grande (Alza Moderada en Revisión)": "2512600000000RIO0000000000200000",
-            "Caso 5: Residencia Urbana Consistente (Alineada con Mercado)": "2512600000000URB0000000000010000"
+            "Caso 1 (Crítico): Canelón (Reclasificado a Comercial, Alza +1.950%)": "2512600000000CAN0000000083510000",
+            "Caso 2 (Crítico): Capellanía (Sobrecosto >$200M, Alza +538%)": "2512600000000CAP0000000219730000",
+            "Caso 3 (Crítico): Chuntame (Inconsistencia Física Registrada)": "2512600000000CHU0000000000940000",
+            "Caso 4 (Preventivo): Canelón (Desviación Moderada +65%)": "2512600000000CAN0000000101440000",
+            "Caso 5 (Consistente): Chuntame (Predio Alineado a Parámetros)": "2512600000000CHU0000000000010000"
         }
         caso_demo_sel = st.selectbox("O cargue un caso representativo:", list(casos_emblematicos.keys()))
 
