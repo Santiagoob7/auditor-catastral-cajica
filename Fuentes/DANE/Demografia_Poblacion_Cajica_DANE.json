@@ -1,0 +1,23 @@
+{
+  "municipio": "Cajicá",
+  "codigo_dane": "25126",
+  "departamento": "Cundinamarca",
+  "fuente": "DANE - Censo Nacional de Población y Vivienda 2018 y Proyecciones Oficiales a 2026",
+  "evolucion_poblacional": [
+    { "ano": 2005, "poblacion_total": 44721, "fuente": "Censo DANE 2005" },
+    { "ano": 2018, "poblacion_total": 87258, "cabecera": 55845, "resto_rural": 31413, "fuente": "Censo DANE 2018 (Ajustado)" },
+    { "ano": 2020, "poblacion_total": 96840, "cabecera": 61977, "resto_rural": 34863, "fuente": "Proyecciones DANE" },
+    { "ano": 2022, "poblacion_total": 107412, "cabecera": 68743, "resto_rural": 38669, "fuente": "Proyecciones DANE" },
+    { "ano": 2024, "poblacion_total": 118250, "cabecera": 75680, "resto_rural": 42570, "fuente": "Proyecciones DANE" },
+    { "ano": 2026, "poblacion_total": 126436, "cabecera": 79781, "resto_rural": 46655, "fuente": "Proyecciones DANE / Ficha Estadística Municipal" }
+  ],
+  "densidad_poblacional_km2": 2479.13,
+  "area_total_km2": 51.0,
+  "composicion_genero_2026": {
+    "mujeres": 64842,
+    "porcentaje_mujeres": 51.3,
+    "hombres": 61594,
+    "porcentaje_hombres": 48.7
+  },
+  "crecimiento_acumulado_2018_2026_pct": 44.89
+}

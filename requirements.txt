@@ -1,0 +1,22 @@
+# Dependencias del Auditor Catastral Inteligente de Cajicá
+# Optimizado para despliegue en la nube (Streamlit Community Cloud / Hugging Face)
+
+# Frontend y Visualización Interactiva
+streamlit>=1.35.0
+streamlit-folium>=0.17.0
+plotly>=5.18.0
+
+# Procesamiento de Datos y Álgebra
+pandas>=2.0.0
+numpy>=1.24.0
+pyarrow>=14.0.0
+
+# Sistemas de Información Geográfica (SIG)
+shapely>=2.0.0
+geopandas>=0.14.0
+folium>=0.15.0
+
+# Generación de Dictámenes Periciales y Reclamaciones en PDF
+reportlab>=4.0.0
+fpdf2>=2.7.0
+

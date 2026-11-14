@@ -1,0 +1,23 @@
+{
+  "municipio": "Cajicá",
+  "codigo_dane": "25126",
+  "norma_base": "Acuerdo 12 de 2020 y modificatorios",
+  "sobretasas": {
+    "ambiental_car_milaje": 1.5,
+    "bomberil_porcentaje_sobre_predial": 0.04
+  },
+  "tarifas_milaje": {
+    "RES-1": { "sector": "Urbano", "uso": "Habitacional", "estrato": 1, "milaje": 4.0, "descripcion": "Vivienda estrato 1" },
+    "RES-2": { "sector": "Urbano", "uso": "Habitacional", "estrato": 2, "milaje": 5.0, "descripcion": "Vivienda estrato 2" },
+    "RES-3": { "sector": "Urbano", "uso": "Habitacional", "estrato": 3, "milaje": 6.5, "descripcion": "Vivienda estrato 3" },
+    "RES-4": { "sector": "Urbano", "uso": "Habitacional", "estrato": 4, "milaje": 8.0, "descripcion": "Vivienda estrato 4" },
+    "RES-5": { "sector": "Urbano", "uso": "Habitacional", "estrato": 5, "milaje": 10.0, "descripcion": "Vivienda estrato 5" },
+    "RES-6": { "sector": "Urbano", "uso": "Habitacional", "estrato": 6, "milaje": 12.0, "descripcion": "Vivienda estrato 6" },
+    "RUR-AGR": { "sector": "Rural", "uso": "Agropecuario", "estrato": null, "milaje": 4.5, "descripcion": "Suelo rural agrícola y campesino tradicional" },
+    "RUR-CAM": { "sector": "Rural", "uso": "Campestre", "estrato": null, "milaje": 9.5, "descripcion": "Conjunto cerrado campestre / Quinta de recreo" },
+    "COM-1": { "sector": "Mixto", "uso": "Comercial", "estrato": null, "milaje": 11.0, "descripcion": "Comercio y servicios" },
+    "IND-1": { "sector": "Mixto", "uso": "Industrial", "estrato": null, "milaje": 13.0, "descripcion": "Industria y logística" },
+    "ENG-1": { "sector": "Expansión", "uso": "Engorde", "estrato": null, "milaje": 20.0, "descripcion": "Urbanizable no urbanizado" },
+    "ENG-2": { "sector": "Urbano", "uso": "Engorde", "estrato": null, "milaje": 16.0, "descripcion": "Urbanizado no edificado" }
+  }
+}
