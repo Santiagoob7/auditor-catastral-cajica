@@ -18,25 +18,38 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Inyección de estilos CSS y Bootstrap Icons (Colores Institucionales de Cajicá: Verde y Oro)
+# Inyección de estilos CSS (Forzar fondo blanco total y eliminar saturación)
 st.markdown(
     """
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
-    /* Estilos globales */
-    .main {
-        background-color: #FBFDFB;
+    /* FORZAR FONDO BLANCO EN TODA LA APLICACIÓN (Cero fondo negro) */
+    html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"], [data-testid="stToolbar"], .main, section.main {
+        background-color: #FFFFFF !important;
+        color: #1F2937 !important;
     }
+    /* Barra lateral limpia y clara */
+    [data-testid="stSidebar"], [data-testid="stSidebar"] > div:first-child {
+        background-color: #F8FAF9 !important;
+        border-right: 1px solid #E5E7EB !important;
+    }
+    [data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3 {
+        color: #064E3B !important;
+    }
+    [data-testid="stSidebar"] p, [data-testid="stSidebar"] span, [data-testid="stSidebar"] label, [data-testid="stSidebar"] div {
+        color: #374151 !important;
+    }
+    /* Métricas limpias */
     .stMetric {
-        background: #FFFFFF;
-        padding: 14px 18px;
-        border-radius: 10px;
-        border: 1px solid #E2E8F0;
-        border-left: 4px solid #15803D;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        background-color: #FFFFFF !important;
+        padding: 12px 16px !important;
+        border-radius: 8px !important;
+        border: 1px solid #E5E7EB !important;
+        border-left: 4px solid #15803D !important;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.03) !important;
     }
     .stMetric label {
-        color: #374151 !important;
+        color: #4B5563 !important;
         font-weight: 600 !important;
         font-size: 13px !important;
     }
@@ -44,33 +57,23 @@ st.markdown(
         color: #064E3B !important;
         font-weight: 800 !important;
     }
-    /* Estilo de la barra lateral institucional verde Cajicá */
-    [data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #0B3B24 0%, #0F4C2E 100%);
-        color: #ECFDF5;
-    }
-    [data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3 {
-        color: #FFFFFF !important;
-    }
-    [data-testid="stSidebar"] p, [data-testid="stSidebar"] span {
-        color: #D1FAE5 !important;
-    }
-    /* Botones primarios en verde y acento amarillo */
+    /* Botones primarios en verde Cajicá */
     button[kind="primary"] {
         background-color: #15803D !important;
-        color: white !important;
-        border: 1px solid #CA8A04 !important;
+        color: #FFFFFF !important;
+        border: none !important;
         border-radius: 8px !important;
         font-weight: 700 !important;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.08) !important;
+        padding: 10px 20px !important;
+        box-shadow: 0 2px 4px rgba(21, 128, 61, 0.2) !important;
     }
     button[kind="primary"]:hover {
         background-color: #166534 !important;
-        border-color: #EAB308 !important;
+        color: #FFFFFF !important;
     }
-    /* Links y acentos */
-    a {
-        color: #15803D !important;
+    /* Textos y títulos siempre oscuros y legibles */
+    h1, h2, h3, h4, p, span {
+        color: #1F2937 !important;
     }
     </style>
     """,
@@ -151,73 +154,58 @@ def main():
 
     kpis = get_global_kpis(df)
 
-    # BARRA LATERAL INSTITUCIONAL (VERDE Y AMARILLO CAJICÁ)
+    # BARRA LATERAL LIMPIA E INSTITUCIONAL
     with st.sidebar:
         st.markdown(
             """
-            <div style="text-align: center; padding: 10px 0 16px 0;">
-                <div style="font-size: 32px; margin-bottom: 4px; color: #FACC15;"><i class="bi bi-shield-check"></i></div>
-                <h3 style="color: #FFFFFF; margin: 4px 0 2px 0; font-size: 17px; font-weight: 800; letter-spacing: 0.5px;">AUDITORÍA PREDIAL</h3>
-                <span style="color: #FDE047; font-size: 11px; font-weight: 700; letter-spacing: 1px;">MUNICIPIO DE CAJICÁ</span>
-                <div style="width: 40px; height: 3px; background: #FACC15; margin: 8px auto 0 auto; border-radius: 2px;"></div>
+            <div style="text-align: center; padding: 10px 0 16px 0; border-bottom: 1px solid #E5E7EB; margin-bottom: 16px;">
+                <div style="font-size: 30px; margin-bottom: 4px;">🏛️</div>
+                <h3 style="color: #064E3B; margin: 2px 0; font-size: 16px; font-weight: 800; letter-spacing: 0.5px;">AUDITORÍA PREDIAL</h3>
+                <span style="background: #FEF08A; color: #854D0E; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 4px;">CAJICÁ • 2026</span>
             </div>
             """,
             unsafe_allow_html=True
         )
 
-        st.markdown("---")
         menu = st.radio(
-            "Módulos de Consulta:",
+            "Seleccione qué desea hacer:",
             [
-                "1. Semáforo Territorial y Cartografía Municipal",
-                "2. Consultar Mi Predio (Auditoría Individual)",
-                "3. Simulador de Impacto Presupuestal y Equidad Fiscal",
-                "4. Generador de Dictamen Pericial (PDF)",
-                "5. Metodología Técnica y Fundamentos Legales"
+                "🔍 Consultar Mi Predio y Descargar PDF",
+                "🗺️ Mapa y Semáforo Veredal",
+                "📊 Balance Municipal y Simulador",
+                "⚖️ Fundamentos Legales"
             ],
             index=0
         )
 
-        st.markdown("---")
-        st.markdown("**Balance General Municipal:**")
-        st.markdown(
-            f"""
-            - **Predios Auditados:** {kpis['total_predios']:,}  
-            - **En Alerta Crítica:** <span style="color: #F87171; font-weight:bold;">{kpis['conteo_rojos']:,} ({kpis['pct_rojos']:.1f}%)</span>  
-            - **Sobrecosto Acumulado:** ${kpis['total_sobrecosto']/1e9:,.1f} Mil Millones  
-            - **Carga Fiscal en el Campo:** <span style="color: #FDE047; font-weight:bold;">{kpis['pct_rural_recaudo']:.1f}%</span>  
-            - **Metodología:** Estándares IAAO & Ley 1995  
-            """.replace(",", "."),
-            unsafe_allow_html=True
-        )
-
-        st.markdown("---")
+        st.markdown("<br/>", unsafe_allow_html=True)
         st.markdown(
             """
-            <div style="font-size: 11px; color: #D1FAE5; text-align: center; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 12px; margin-top: 10px;">
-                <span style="color: #FDE047; font-weight: 700; font-size: 12px;">Auditoría Ciudadana Independiente</span><br/>
+            <div style="font-size: 11px; color: #6B7280; text-align: center; border-top: 1px solid #E5E7EB; padding-top: 14px;">
+                <span style="font-weight: 700; color: #374151;">Veeduría Ciudadana Cajicá</span><br/>
                 Investigación y Desarrollo:<br/>
-                <b style="color: #FFFFFF; font-size: 12px;">Santiago Buendía & Jorge Doncel</b><br/>
-                <span style="color: #A7F3D0; font-size: 10px;">Cajicá, Cundinamarca • Vigencia 2026</span>
+                <b style="color: #064E3B; font-size: 12px;">Santiago Buendía & Jorge Doncel</b><br/>
+                <span style="color: #9CA3AF; font-size: 10px;">Vigencia Fiscal 2026</span>
             </div>
             """,
             unsafe_allow_html=True
         )
 
-    # ENCABEZADO Y KPIS PRINCIPALES
+    # ENCABEZADO LIMPIO
     render_header()
-    render_global_kpis(kpis)
 
-    # ENRUTADOR DE VISTAS
-    if "1. Semáforo Territorial" in menu:
-        render_mapa_territorial(df)
-    elif "2. Consultar Mi Predio" in menu:
+    # ENRUTADOR DE VISTAS (Limpio y directo al grano)
+    if "🔍 Consultar Mi Predio" in menu:
         render_auditor_predio(df)
-    elif "3. Simulador de Impacto" in menu:
+    elif "🗺️ Mapa" in menu:
+        render_mapa_territorial(df)
+    elif "📊 Balance Municipal" in menu:
+        st.subheader("Balance Forense Municipal y Simulador Presupuestal")
+        st.markdown("Auditoría general sobre los **28.500 predios** de Cajicá y proyección de alivio fiscal.")
+        render_global_kpis(kpis)
+        st.markdown("---")
         render_simulador_fiscal(df)
-    elif "4. Generador de Dictamen" in menu:
-        render_generador_pdf(df)
-    elif "5. Metodología" in menu:
+    elif "⚖️ Fundamentos" in menu:
         render_metodologia()
 
 

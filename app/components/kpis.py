@@ -8,31 +8,31 @@ import pandas as pd
 
 
 def render_header():
-    """Renderiza el encabezado principal de la aplicación con identidad municipal de Cajicá."""
+    """Renderiza un encabezado limpio, moderno e institucional con fondo blanco."""
     st.markdown(
         """
-        <div style="background: linear-gradient(135deg, #0F4C2E 0%, #15803D 55%, #166534 100%); 
-                    padding: 22px 26px; border-radius: 12px; margin-bottom: 22px; color: white; 
-                    box-shadow: 0 4px 12px rgba(15, 76, 46, 0.15); border-bottom: 4px solid #EAB308;">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+        <div style="background: #FFFFFF; padding: 18px 24px; border-radius: 12px; 
+                    margin-bottom: 24px; border: 1px solid #E5E7EB; border-left: 6px solid #15803D;
+                    box-shadow: 0 1px 4px rgba(0,0,0,0.04);">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
                 <div>
-                    <span style="background: #FEF08A; color: #854D0E; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">
-                        🏛️ AUDITORÍA CATASTRAL INDEPENDIENTE • MUNICIPIO DE CAJICÁ
-                    </span>
-                    <h1 style="color: white; margin: 8px 0 4px 0; font-size: 26px; font-weight: 800;">
-                        Plataforma de Auditoría Predial Ciudadana
-                    </h1>
-                    <p style="color: #D1FAE5; margin: 0 0 6px 0; font-size: 13.5px; max-width: 820px;">
-                        Herramienta técnica y pericial para la identificación de cobros desproporcionados, verificación de topes de la Ley 1995 de 2019 y generación formal de recursos administrativos.
-                    </p>
-                    <div style="font-size: 12px; color: #FEF08A; font-weight: 600;">
-                        <i class="bi bi-person-check-fill" style="margin-right: 4px;"></i>Investigación y Desarrollo Técnico: <b>Santiago Buendía & Jorge Doncel</b>
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                        <span style="background: #FEF08A; color: #854D0E; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 800; letter-spacing: 0.5px;">
+                            🏛️ MUNICIPIO DE CAJICÁ
+                        </span>
+                        <span style="color: #6B7280; font-size: 12px; font-weight: 600;">Vigencia Fiscal 2026</span>
                     </div>
+                    <h2 style="color: #064E3B; margin: 2px 0 4px 0; font-size: 22px; font-weight: 800;">
+                        Plataforma Ciudadana de Auditoría Predial
+                    </h2>
+                    <p style="color: #4B5563; margin: 0; font-size: 13.5px;">
+                        Consulte si su factura presenta cobros desproporcionados frente a la Ley 1995 de 2019 y descargue su reclamación formal en PDF.
+                    </p>
                 </div>
-                <div style="text-align: right; background: rgba(0,0,0,0.18); padding: 12px 18px; border-radius: 10px; border: 1px solid rgba(250, 204, 21, 0.4);">
-                    <div style="font-size: 11px; color: #D1FAE5; font-weight: 600;">COBERTURA MUNICIPAL</div>
-                    <div style="font-size: 22px; color: #FDE047; font-weight: 900;">28.500 PREDIOS</div>
-                    <div style="font-size: 11px; color: #FEF9C3;">Vigencia Fiscal 2026 • 100% Auditado</div>
+                <div style="text-align: right; background: #F8FAF9; padding: 10px 16px; border-radius: 8px; border: 1px solid #E2E8F0;">
+                    <div style="font-size: 11px; color: #6B7280; font-weight: 600;">Investigación y Desarrollo:</div>
+                    <div style="font-size: 13px; color: #064E3B; font-weight: 800;">Santiago Buendía & Jorge Doncel</div>
+                    <div style="font-size: 11px; color: #15803D; font-weight: 600;">Auditoría 100% Independiente</div>
                 </div>
             </div>
         </div>

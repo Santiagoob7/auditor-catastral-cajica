@@ -164,117 +164,142 @@ def render_auditor_predio(df: pd.DataFrame):
         )
         st.caption(f"Vocación legítima: **{predio_sel['destino_economico_original']}**")
 
-    # ANÁLISIS FORENSE Y GRÁFICOS
-    st.markdown("---")
-    gcol1, gcol2 = st.columns([6, 4])
+    # ACCIÓN INMEDIATA Y DESCARGA DIRECTA DE PDF
+    st.markdown("<br/>", unsafe_allow_html=True)
 
-    with gcol1:
-        st.markdown("#### Comparativa: Cobro Facturado vs. Avalúo Justo vs. Límite Legal")
-
-        # Cálculo del techo legal Ley 1995 (Vigencia anterior + 50%)
-        techo_ley_1995 = predio_sel["impuesto_liquidado_anterior"] * 1.50
-
-        fig_comp = go.Figure()
-        fig_comp.add_trace(go.Bar(
-            name="Impuesto Facturado 2026",
-            x=["Impuesto Predial ($ COP)"],
-            y=[imp_act],
-            marker_color="#DC2626" if imp_act > imp_ia else "#15803D",
-            text=[f"${imp_act:,.0f}"],
-            textposition="auto"
-        ))
-        fig_comp.add_trace(go.Bar(
-            name="Avalúo Técnico Justo (IAAO)",
-            x=["Impuesto Predial ($ COP)"],
-            y=[imp_ia],
-            marker_color="#15803D",
-            text=[f"${imp_ia:,.0f}"],
-            textposition="auto"
-        ))
-        fig_comp.add_trace(go.Bar(
-            name="Tope Máximo Ley 1995 (+50%)",
-            x=["Impuesto Predial ($ COP)"],
-            y=[techo_ley_1995],
-            marker_color="#EAB308",
-            text=[f"${techo_ley_1995:,.0f}"],
-            textposition="auto"
-        ))
-
-        fig_comp.update_layout(
-            barmode="group",
-            height=320,
-            margin=dict(l=20, r=20, t=30, b=20),
-            legend=dict(orientation="h", yanchor="bottom", y=-0.25)
-        )
-        st.plotly_chart(fig_comp, use_container_width=True)
-
-    with gcol2:
-        st.markdown("#### Factores Determinantes del Sobrecosto")
-
-        # Estimación proporcional de contribución de factores al sobrecosto
-        factores = []
-        contribuciones = []
-
-        if predio_sel["destino_economico_asignado"] != predio_sel["destino_economico_original"]:
-            factores.append("Reclasificación Tarifa (Destino)")
-            contribuciones.append(38.0)
-
-        if predio_sel["desviacion_avaluo_ia_pct"] > 50:
-            factores.append("Salto en Valor Terreno (ZHG)")
-            contribuciones.append(32.0)
-
-        factores.append("Metraje Construido Declarado")
-        contribuciones.append(18.0)
-
-        factores.append("Desviación Clúster Veredal")
-        contribuciones.append(12.0)
-
-        fig_shap = px.bar(
-            x=contribuciones,
-            y=factores,
-            orientation="h",
-            color=contribuciones,
-            color_continuous_scale="Reds",
-            title="Factores Determinantes del Sobrecosto (%)"
-        )
-        fig_shap.update_layout(
-            height=320,
-            margin=dict(l=20, r=20, t=30, b=20),
-            coloraxis_showscale=False,
-            xaxis_title="Impacto Relativo (%)",
-            yaxis_title=""
-        )
-        st.plotly_chart(fig_shap, use_container_width=True)
-
-    # TEXTO DIAGNÓSTICO EN ESPAÑOL CLARO
-    st.markdown("#### Diagnóstico Técnico del Sistema")
-    st.info(f"Dictamen Pericial: {predio_sel['justificacion_ia']}")
+    if sobrecosto > 0 or inc_imp > 50:
+        callout_bg = "#FEF2F2"
+        callout_border = "#FCA5A5"
+        callout_title = "⚠️ Inconsistencia en Cobro Detectada"
+        callout_text = f"Su predio presenta un sobrecosto estimado de <b>+{format_cop(sobrecosto)}</b> sobrepasando los topes de la Ley 1995. Tiene pleno derecho legal a radicar su reclamación."
+    else:
+        callout_bg = "#F0FDF4"
+        callout_border = "#BBF7D0"
+        callout_title = "✅ Avalúo y Cobro Consistente"
+        callout_text = "El incremento de su predio se encuentra dentro de los parámetros esperados de la ley."
 
     st.markdown(
         f"""
-        **Detalles Técnicos y Físicos Registrados:**
-        - **Área de Terreno:** {predio_sel['area_terreno_m2']:,.1f} m² | **Área Construida:** {predio_sel['area_construida_m2']:,.1f} m²
-        - **Valor por m² Terreno Registrado:** ${predio_sel['valor_m2_terreno']:,.0f} COP/m²
-        - **Tarifa Milaje Aplicada:** {predio_sel['tarifa_milaje_aplicada']} por mil (Acuerdo 12 de 2020)
-        - **Inconsistencia Tipificada:** `{predio_sel['inconsistencia_detectada']}`
-        """
-    )
-
-    # ACCIÓN CONCRETA: GENERACIÓN Y DESCARGA DE PDF
-    st.markdown("---")
-    st.markdown("#### Documento Formal de Reclamación")
-    st.markdown(
-        "Descargue el Dictamen Pericial Oficial en formato PDF estructurado por los investigadores "
-        "**Santiago Buendía y Jorge Doncel**. Este documento incluye la individualización del predio, "
-        "el cálculo del exceso en cobro y los fundamentos de la Ley 1995 de 2019 para radicar formalmente "
-        "ante la Alcaldía Municipal de Cajicá o la Personería."
+        <div style="background-color: {callout_bg}; border: 1px solid {callout_border}; 
+                    border-radius: 10px; padding: 16px 20px; margin-bottom: 16px;">
+            <h4 style="color: #1F2937; margin: 0 0 4px 0; font-size: 16px;">{callout_title}</h4>
+            <p style="color: #4B5563; font-size: 13.5px; margin: 0;">
+                {callout_text}
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True
     )
 
     pdf_bytes = generate_audit_pdf(predio_sel.to_dict())
-    st.download_button(
-        label=f"📥 Descargar Dictamen Pericial Oficial en PDF (NPN: {predio_sel['codigo_predial_npn'][:12]}...)",
-        data=pdf_bytes,
-        file_name=f"Dictamen_Pericial_Predial_Cajica_{predio_sel['codigo_predial_npn'][:16]}.pdf",
-        mime="application/pdf",
-        type="primary"
-    )
+
+    bcol1, bcol2 = st.columns([7, 5])
+    with bcol1:
+        st.download_button(
+            label=f"📥 DESCARGAR RECLAMO OFICIAL EN PDF (Predio {predio_sel['codigo_predial_npn'][:12]}...)",
+            data=pdf_bytes,
+            file_name=f"Reclamacion_Predial_Cajica_{predio_sel['codigo_predial_npn'][:16]}.pdf",
+            mime="application/pdf",
+            type="primary",
+            use_container_width=True
+        )
+
+    with bcol2:
+        st.caption("Documento pericial de 2 páginas listo para imprimir, firmar y radicar formalmente ante la Alcaldía.")
+
+    # GUÍA DE 3 PASOS SIMPLES
+    with st.expander("📌 ¿Cómo radicar este documento? (Guía rápida en 3 pasos)", expanded=False):
+        st.markdown(
+            """
+            1. **Descarga e imprime** dos copias del archivo PDF generado.
+            2. **Firma el documento** al final y anota tu número de cédula y teléfono de contacto.
+            3. **Radícalo formalmente** en la ventanilla de la **Alcaldía Municipal de Cajicá** o remítelo por correo a `hacienda@cajica.gov.co` con copia a `personeria@cajica.gov.co`.
+            """
+        )
+
+    # DETALLES TÉCNICOS COLAPSABLES (Para quien quiera profundizar sin saturar la pantalla)
+    with st.expander("📊 Ver análisis técnico detallado, comparativa y desglose de factores", expanded=False):
+        gcol1, gcol2 = st.columns([6, 4])
+
+        with gcol1:
+            st.markdown("##### Comparativa: Cobro Facturado vs. Tasación Justa vs. Límite Ley 1995")
+            techo_ley_1995 = predio_sel["impuesto_liquidado_anterior"] * 1.50
+
+            fig_comp = go.Figure()
+            fig_comp.add_trace(go.Bar(
+                name="Facturado 2026",
+                x=["Impuesto Predial"],
+                y=[imp_act],
+                marker_color="#DC2626" if imp_act > imp_ia else "#15803D",
+                text=[f"${imp_act:,.0f}"],
+                textposition="auto"
+            ))
+            fig_comp.add_trace(go.Bar(
+                name="Tasación Justa",
+                x=["Impuesto Predial"],
+                y=[imp_ia],
+                marker_color="#15803D",
+                text=[f"${imp_ia:,.0f}"],
+                textposition="auto"
+            ))
+            fig_comp.add_trace(go.Bar(
+                name="Tope Ley 1995 (+50%)",
+                x=["Impuesto Predial"],
+                y=[techo_ley_1995],
+                marker_color="#EAB308",
+                text=[f"${techo_ley_1995:,.0f}"],
+                textposition="auto"
+            ))
+
+            fig_comp.update_layout(
+                barmode="group",
+                height=280,
+                margin=dict(l=10, r=10, t=25, b=10),
+                legend=dict(orientation="h", yanchor="bottom", y=-0.3)
+            )
+            st.plotly_chart(fig_comp, use_container_width=True)
+
+        with gcol2:
+            st.markdown("##### Factores Determinantes del Sobrecosto")
+            factores = []
+            contribuciones = []
+
+            if predio_sel["destino_economico_asignado"] != predio_sel["destino_economico_original"]:
+                factores.append("Reclasificación Tarifa")
+                contribuciones.append(38.0)
+
+            if predio_sel["desviacion_avaluo_ia_pct"] > 50:
+                factores.append("Salto Valor Terreno")
+                contribuciones.append(32.0)
+
+            factores.append("Metraje Construido")
+            contribuciones.append(18.0)
+
+            factores.append("Desviación Clúster")
+            contribuciones.append(12.0)
+
+            fig_shap = px.bar(
+                x=contribuciones,
+                y=factores,
+                orientation="h",
+                color=contribuciones,
+                color_continuous_scale="Reds"
+            )
+            fig_shap.update_layout(
+                height=280,
+                margin=dict(l=10, r=10, t=25, b=10),
+                coloraxis_showscale=False,
+                xaxis_title="Impacto (%)",
+                yaxis_title=""
+            )
+            st.plotly_chart(fig_shap, use_container_width=True)
+
+        st.info(f"**Dictamen Pericial del Caso:** {predio_sel['justificacion_ia']}")
+        st.markdown(
+            f"""
+            - **Área de Terreno:** {predio_sel['area_terreno_m2']:,.1f} m² | **Área Construida:** {predio_sel['area_construida_m2']:,.1f} m²
+            - **Valor por m² Terreno Registrado:** ${predio_sel['valor_m2_terreno']:,.0f} COP/m²
+            - **Tarifa Milaje Aplicada:** {predio_sel['tarifa_milaje_aplicada']} por mil (Acuerdo 12 de 2020)
+            - **Inconsistencia Tipificada:** `{predio_sel['inconsistencia_detectada']}`
+            """
+        )
