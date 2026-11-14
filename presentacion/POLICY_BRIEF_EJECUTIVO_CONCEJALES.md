@@ -2,7 +2,7 @@
 ## DOCUMENTO DE ANÁLISIS PARA LA TOMA DE DECISIONES DEL CONCEJO MUNICIPAL Y ALCALDÍA
 **Número de Documento:** PB-2026-01-CAJ  
 **Fecha:** Octubre de 2026  
-**Autor:** Estudiante de Ingeniería Informática, Universidad de La Sabana  
+**Autores e Investigadores:** Santiago Buendía & Jorge Doncel  
 **Destinatarios:** Honorables Concejales de Cajicá, Personería Municipal, Secretaría de Hacienda y Veedurías Ciudadanas
 
 ---

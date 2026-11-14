@@ -1,7 +1,7 @@
 # BANCO DE PREGUNTAS DIFÍCILES Y RESPUESTAS TÉCNICO-LEGALES
 ## DEFENSA DEL PROYECTO ANTE EL CONCEJO MUNICIPAL, SECRETARÍA DE HACIENDA Y AGENCIA CATASTRAL
 
-Este documento prepara al ponente (estudiante de Ingeniería Informática de la Sabana) con argumentos irrebatibles, fundamentados en el Código Contencioso Administrativo (CPACA), la Ley 1995 de 2019, la jurisprudencia del Consejo de Estado y la estadística pericial.
+Este documento prepara a los investigadores (Santiago Buendía y Jorge Doncel) con argumentos irrebatibles, fundamentados en el Código Contencioso Administrativo (CPACA), la Ley 1995 de 2019, la jurisprudencia del Consejo de Estado y la estadística pericial.
 
 ---
 
@@ -55,14 +55,14 @@ Este documento prepara al ponente (estudiante de Ingeniería Informática de la 
 ---
 
 ### PREGUNTA 5 (La pregunta sobre independencia e intereses políticos):
-> *"¿Quién financió este estudio? ¿Qué interés político o electoral tiene usted o su universidad con esta denuncia?"*
+> *"¿Quién financió este estudio? ¿Qué interés político o electoral tienen ustedes con esta denuncia?"*
 
 **RESPUESTA SUGERIDA:**
 > "Este proyecto tiene **CERO pesos de financiación externa, CERO contratos públicos y CERO banderas partidistas**.
 > 
-> Nace como una iniciativa académica de ingeniería de datos en la Universidad de La Sabana, orientada a la responsabilidad social universitaria. El software corre en un computador personal, utiliza librerías de código abierto (*open source*) y todo el material se entrega de forma gratuita y pública tanto al Concejo, como a la Personería y a las Veedurías Campesinas.
+> Nace como una iniciativa cívica e independiente de ciencia de datos desarrollada por los investigadores **Santiago Buendía y Jorge Doncel**, orientada exclusivamente a la defensa ciudadana y la transparencia pública. El software utiliza librerías de código abierto (*open source*) y todo el material se entrega de forma gratuita y pública tanto al Concejo, como a la Personería y a las Veedurías Campesinas.
 > 
-> Mi único interés como estudiante y futuro ingeniero de esta región es demostrar que la tecnología no debe usarse para perseguir al ciudadano con algoritmos recaudatorios opacos, sino para transparentar la gestión pública y proteger a las familias más vulnerables."
+> Nuestro único interés como profesionales e investigadores de esta región es demostrar que la tecnología no debe usarse para perseguir al ciudadano con cobros tributarios desmedidos, sino para transparentar la gestión pública y proteger el patrimonio de las familias cajiqueñas."
 
 ---
 

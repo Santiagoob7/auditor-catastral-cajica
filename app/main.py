@@ -12,57 +12,65 @@ import numpy as np
 
 # Configuración de página
 st.set_page_config(
-    page_title="Auditor Catastral Independiente | Cajicá",
+    page_title="Auditoría Predial Ciudadana | Cajicá",
+    page_icon="🏛️",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-# Inyección de estilos CSS y Bootstrap Icons
+# Inyección de estilos CSS y Bootstrap Icons (Colores Institucionales de Cajicá: Verde y Oro)
 st.markdown(
     """
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
     /* Estilos globales */
     .main {
-        background-color: #F8FAFC;
+        background-color: #FBFDFB;
     }
     .stMetric {
         background: #FFFFFF;
         padding: 14px 18px;
         border-radius: 10px;
         border: 1px solid #E2E8F0;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        border-left: 4px solid #15803D;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
     .stMetric label {
-        color: #475569 !important;
+        color: #374151 !important;
         font-weight: 600 !important;
         font-size: 13px !important;
     }
     .stMetric div[data-testid="stMetricValue"] {
-        color: #0F172A !important;
+        color: #064E3B !important;
         font-weight: 800 !important;
     }
-    /* Estilo de la barra lateral */
+    /* Estilo de la barra lateral institucional verde Cajicá */
     [data-testid="stSidebar"] {
-        background-color: #0F172A;
-        color: #F1F5F9;
+        background: linear-gradient(180deg, #0B3B24 0%, #0F4C2E 100%);
+        color: #ECFDF5;
     }
     [data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3 {
         color: #FFFFFF !important;
     }
     [data-testid="stSidebar"] p, [data-testid="stSidebar"] span {
-        color: #CBD5E1 !important;
+        color: #D1FAE5 !important;
     }
-    /* Botones primarios */
+    /* Botones primarios en verde y acento amarillo */
     button[kind="primary"] {
-        background-color: #1E3A8A !important;
+        background-color: #15803D !important;
         color: white !important;
-        border: none !important;
+        border: 1px solid #CA8A04 !important;
         border-radius: 8px !important;
         font-weight: 700 !important;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.08) !important;
     }
     button[kind="primary"]:hover {
-        background-color: #1D4ED8 !important;
+        background-color: #166534 !important;
+        border-color: #EAB308 !important;
+    }
+    /* Links y acentos */
+    a {
+        color: #15803D !important;
     }
     </style>
     """,
@@ -127,8 +135,8 @@ def render_metodologia():
 
     st.markdown("---")
     st.info(
-        "Responsabilidad Académica: Proyecto desarrollado por estudiante de Ingeniería Informática "
-        "de la Universidad de La Sabana, como aporte científico y tecnológico para la defensa del patrimonio rural "
+        "Iniciativa de Auditoría Ciudadana: Proyecto de investigación técnica y ciencia de datos desarrollado por "
+        "**Santiago Buendía** y **Jorge Doncel**, como aporte a la defensa del patrimonio familiar, la transparencia "
         "y la justicia tributaria en el municipio de Cajicá, Cundinamarca."
     )
 
@@ -143,14 +151,15 @@ def main():
 
     kpis = get_global_kpis(df)
 
-    # BARRA LATERAL INSTITUCIONAL
+    # BARRA LATERAL INSTITUCIONAL (VERDE Y AMARILLO CAJICÁ)
     with st.sidebar:
         st.markdown(
             """
-            <div style="text-align: center; padding: 10px 0 20px 0;">
-                <div style="font-size: 28px; margin-bottom: 6px;"><i class="bi bi-bank" style="color: #38BDF8;"></i></div>
-                <h3 style="color: white; margin: 4px 0; font-size: 18px; font-weight: 800;">AUDITOR CATASTRAL</h3>
-                <span style="color: #38BDF8; font-size: 11px; font-weight: 700; letter-spacing: 0.5px;">SABANA CENTRO • CAJICÁ</span>
+            <div style="text-align: center; padding: 10px 0 16px 0;">
+                <div style="font-size: 32px; margin-bottom: 4px; color: #FACC15;"><i class="bi bi-shield-check"></i></div>
+                <h3 style="color: #FFFFFF; margin: 4px 0 2px 0; font-size: 17px; font-weight: 800; letter-spacing: 0.5px;">AUDITORÍA PREDIAL</h3>
+                <span style="color: #FDE047; font-size: 11px; font-weight: 700; letter-spacing: 1px;">MUNICIPIO DE CAJICÁ</span>
+                <div style="width: 40px; height: 3px; background: #FACC15; margin: 8px auto 0 auto; border-radius: 2px;"></div>
             </div>
             """,
             unsafe_allow_html=True
@@ -158,36 +167,38 @@ def main():
 
         st.markdown("---")
         menu = st.radio(
-            "Módulos del Sistema:",
+            "Módulos de Consulta:",
             [
-                "1. Semáforo Territorial y Cartografía Forense",
+                "1. Semáforo Territorial y Cartografía Municipal",
                 "2. Consultar Mi Predio (Auditoría Individual)",
                 "3. Simulador de Impacto Presupuestal y Equidad Fiscal",
                 "4. Generador de Dictamen Pericial (PDF)",
-                "5. Metodología Forense y Modelos de Inteligencia Artificial"
+                "5. Metodología Técnica y Fundamentos Legales"
             ],
             index=0
         )
 
         st.markdown("---")
-        st.markdown("**Síntesis Forense Municipal:**")
+        st.markdown("**Balance General Municipal:**")
         st.markdown(
             f"""
             - **Predios Auditados:** {kpis['total_predios']:,}  
-            - **En Alerta Crítica:** {kpis['conteo_rojos']:,} ({kpis['pct_rojos']:.1f}%)  
+            - **En Alerta Crítica:** <span style="color: #F87171; font-weight:bold;">{kpis['conteo_rojos']:,} ({kpis['pct_rojos']:.1f}%)</span>  
             - **Sobrecosto Acumulado:** ${kpis['total_sobrecosto']/1e9:,.1f} Mil Millones  
-            - **Carga Fiscal Rural:** {kpis['pct_rural_recaudo']:.1f}% del total  
-            - **Motores Analíticos:** XGBoost + Autoencoder PyTorch  
-            """.replace(",", ".")
+            - **Carga Fiscal en el Campo:** <span style="color: #FDE047; font-weight:bold;">{kpis['pct_rural_recaudo']:.1f}%</span>  
+            - **Metodología:** Estándares IAAO & Ley 1995  
+            """.replace(",", "."),
+            unsafe_allow_html=True
         )
 
         st.markdown("---")
         st.markdown(
             """
-            <div style="font-size: 11px; color: #94A3B8; text-align: center;">
-                <b>Facultad de Ingeniería</b><br/>
-                Universidad de La Sabana<br/>
-                Vigencia 2026 • Localhost
+            <div style="font-size: 11px; color: #D1FAE5; text-align: center; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 12px; margin-top: 10px;">
+                <span style="color: #FDE047; font-weight: 700; font-size: 12px;">Auditoría Ciudadana Independiente</span><br/>
+                Investigación y Desarrollo:<br/>
+                <b style="color: #FFFFFF; font-size: 12px;">Santiago Buendía & Jorge Doncel</b><br/>
+                <span style="color: #A7F3D0; font-size: 10px;">Cajicá, Cundinamarca • Vigencia 2026</span>
             </div>
             """,
             unsafe_allow_html=True

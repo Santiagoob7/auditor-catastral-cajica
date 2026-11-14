@@ -1,7 +1,7 @@
 # GUION DE PRESENTACIÓN EN VIVO (PITCH DE 10 MINUTOS)
 ## AUDIENCIA: SESIÓN PLENARIA DEL CONCEJO MUNICIPAL DE CAJICÁ, PERSONERÍA Y VEEDURÍAS
-**Ponente:** Estudiante de Ingeniería Informática, Universidad de La Sabana  
-**Rol:** Auditor Técnico Independiente • Residente y Académico de Sabana Centro  
+**Ponentes e Investigadores:** Santiago Buendía & Jorge Doncel  
+**Rol:** Auditores Técnicos Independientes • Científicos de Datos y Defensores Ciudadanos  
 **Tiempo estimado:** 10 Minutos exactos (con demostración en vivo de la plataforma)  
 **Objetivo Político:** Lograr la radicación y aprobación de un Proyecto de Acuerdo Municipal de Alivio Tributario, suspensión de cobros coactivos y conformación de la Mesa Técnica de Revisión Catastral con la Agencia de Cundinamarca.
 
@@ -12,11 +12,11 @@
 
 > "Muy buenos días, honorable Presidente del Concejo, honorables concejales del municipio de Cajicá, señor Personero Municipal, secretarios de despacho y hermanos de las veredas de Chuntame, Canelón, Calahorra y Río Grande que hoy nos acompañan en las barras.
 > 
-> Mi nombre es [Tu Nombre], soy estudiante de Ingeniería Informática de la Universidad de La Sabana. No represento a ningún partido político, no trabajo para ningún operador privado, ni vengo a cobrar un solo peso. Como cajiqueño y como futuro ingeniero de esta tierra, no pude quedarme de brazos cruzados viendo cómo nuestros abuelos y familias campesinas están recibiendo facturas del predial que superan en 300%, 400% y hasta 600% lo que pagaban el año pasado. Familias cuya tierra produce hortalizas y maíz, y a las que hoy el catastro multipropósito les cobra como si tuvieran una mansión campestre o un centro comercial.
+> Mi nombre es Santiago Buendía y junto a mi compañero Jorge Doncel hemos liderado esta investigación técnica y pericial independiente. No representamos a ningún partido político, no trabajamos para ningún operador privado, ni venimos a cobrar un solo peso. Como cajiqueños y profesionales de la tecnología, no pudimos quedarnos de brazos cruzados viendo cómo nuestros abuelos y familias campesinas están recibiendo facturas del predial que superan en 300%, 400% y hasta 600% lo que pagaban el año pasado. Familias cuya tierra produce hortalizas y maíz, y a las que hoy el catastro multipropósito les cobra como si tuvieran una mansión campestre o un centro comercial.
 > 
 > Todos hemos escuchado en este recinto dos discursos opuestos: por un lado, la comunidad diciendo que el cobro es una injusticia y una confiscación; y por el otro, la administración diciendo que el catastro 'simplemente aplicó la ley' y que bajarse de ese recaudo quebraría las finanzas del municipio.
 > 
-> Señores concejales: **ambas partes han estado discutiendo a ciegas**. Por primera vez en la historia de Cajicá, la ciencia de datos, la Inteligencia Artificial y la ingeniería de nuestra universidad se pusieron al servicio de la verdad. Hemos auditado, uno a uno, los **28.500 predios** del municipio. Y los datos oficiales no mienten: lo que ocurrió en Cajicá no fue una actualización técnica, fue un descalabro tributario con gravísimas violaciones a la ley."
+> Señores concejales: **ambas partes han estado discutiendo a ciegas**. Por primera vez en la historia de Cajicá, la ciencia de datos, el análisis multivariado y la ingeniería se pusieron al servicio de la verdad. Hemos auditado, uno a uno, los **28.500 predios** del municipio. Y los datos oficiales no mienten: lo que ocurrió en Cajicá no fue una actualización técnica, fue un descalabro tributario con gravísimas violaciones a la ley."
 
 ---
 
@@ -97,6 +97,6 @@
 > 2. **Radicar un Proyecto de Acuerdo Municipal** que reglamente los topes de la Ley 1995 de 2019 y restituya la tarifa agropecuaria del 4.5 por mil.
 > 3. **Conformar la Mesa Técnica de Veeduría Catastral**, utilizando este software para cotejar cada reclamo que radique la comunidad ante la Agencia Catastral.
 > 
-> La Universidad de La Sabana y la ingeniería al servicio del pueblo ya hicieron la tarea matemática. Ahora la decisión política y moral está en las manos de ustedes.
+> La ingeniería, la ciencia de datos y la auditoría ciudadana al servicio del pueblo ya hicieron la tarea matemática. Ahora la decisión política y moral está en las manos de ustedes.
 > 
 > Muchas gracias."

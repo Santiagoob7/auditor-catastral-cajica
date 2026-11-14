@@ -1,13 +1,13 @@
 # ===============================================================================
-# AUDITOR CATASTRAL INTELIGENTE DE CAJICÁ - UNIVERSIDAD DE LA SABANA
+# AUDITOR CATASTRAL CIUDADANO DE CAJICÁ
 # Script de inicio rápido en PowerShell con autoinstalación de dependencias
 # ===============================================================================
 
-Write-Host "===============================================================================" -ForegroundColor Cyan
-Write-Host "       AUDITOR CATASTRAL INTELIGENTE DE CAJICA - CUNDINAMARCA" -ForegroundColor White
-Write-Host "       Sistema Pericial Forense con Inteligencia Artificial" -ForegroundColor Yellow
-Write-Host "       Facultad de Ingenieria - Universidad de La Sabana" -ForegroundColor Gray
-Write-Host "===============================================================================" -ForegroundColor Cyan
+Write-Host "===============================================================================" -ForegroundColor Green
+Write-Host "       AUDITORIA CATASTRAL CIUDADANA - MUNICIPIO DE CAJICA" -ForegroundColor White
+Write-Host "       Sistema Pericial Forense y Validacion de Equidad Fiscal" -ForegroundColor Yellow
+Write-Host "       Investigacion y Desarrollo: Santiago Buendia y Jorge Doncel" -ForegroundColor Green
+Write-Host "===============================================================================" -ForegroundColor Green
 Write-Host ""
 
 # 1. Verificar Python

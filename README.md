@@ -1,10 +1,9 @@
-# AUDITOR CATASTRAL INTELIGENTE DE CAJICÁ
-### Sistema Forense de Detección de Inconsistencias en el Impuesto Predial con Inteligencia Artificial y Business Intelligence
-**Institución:** Universidad de La Sabana • Facultad de Ingeniería  
-**Carrera:** Ingeniería Informática  
+# AUDITOR CATASTRAL CIUDADANO DE CAJICÁ
+### Plataforma de Auditoría Forense y Detección de Inconsistencias en el Impuesto Predial
+**Autores e Investigadores:** Santiago Buendía & Jorge Doncel  
 **Ámbito Territorial:** Municipio de Cajicá, Cundinamarca (Colombia)  
 **Vigencia Fiscal Auditada:** 2026 (Universo total: 28.500 predios)  
-**Entorno de Ejecución:** 100% Local (Python, Streamlit, PyTorch, XGBoost, Scikit-Learn)
+**Entorno de Ejecución:** Local y Cloud (Python, Streamlit, Folium, ReportLab)
 
 ---
 
@@ -119,4 +118,4 @@ El sistema implementa una **arquitectura forense dual** para garantizar máxima 
 * **CPACA (Ley 1437 de 2011), Artículo 137:** Nulidad de liquidaciones tributarias por falsa motivación y expedición irregular.
 
 ---
-*Facultad de Ingeniería Informática • Universidad de La Sabana • Octubre de 2026*
+*Investigación y Desarrollo Técnico: Santiago Buendía & Jorge Doncel • Cajicá, Cundinamarca • Octubre de 2026*

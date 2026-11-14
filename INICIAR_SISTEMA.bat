@@ -1,11 +1,11 @@
 @echo off
 setlocal enabledelayedexpansion
-title AUDITOR CATASTRAL INTELIGENTE DE CAJICA - UNIVERSIDAD DE LA SABANA
-
+title AUDITOR CATASTRAL CIUDADANO DE CAJICA
+ 
 echo ===============================================================================
-echo        AUDITOR CATASTRAL INTELIGENTE DE CAJICA - CUNDINAMARCA
-echo        Sistema Pericial Forense con Inteligencia Artificial
-echo        Facultad de Ingenieria - Universidad de La Sabana
+echo        AUDITORIA CATASTRAL CIUDADANA - MUNICIPIO DE CAJICA
+echo        Sistema Pericial Forense y Validacion de Equidad Fiscal
+echo        Investigacion y Desarrollo: Santiago Buendia y Jorge Doncel
 echo ===============================================================================
 echo.
 

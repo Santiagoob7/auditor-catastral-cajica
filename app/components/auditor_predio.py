@@ -12,11 +12,11 @@ from app.utils.pdf_builder import generate_audit_pdf, format_cop
 
 
 def render_auditor_predio(df: pd.DataFrame):
-    """Renderiza el módulo de auditoría predial individual con explicabilidad."""
-    st.subheader("Consultar Mi Predio: Diagnóstico Forense y Peritaje Individual")
+    """Renderiza el módulo de auditoría predial individual."""
+    st.subheader("Consultar Mi Predio: Diagnóstico y Auditoría Individual")
     st.markdown(
-        "Ingrese el Código Predial Nacional (NPN de 30 dígitos) o seleccione uno de los casos emblemáticos "
-        "para contrastar el cobro facturado por el municipio frente al modelo predictivo de avalúo justo y la Ley 1995 de 2019."
+        "Consulte cualquier inmueble ingresando su Código Predial Nacional (NPN de 30 dígitos) que figura en su recibo, "
+        "o explore los casos representativos para comparar la facturación frente a la tasación técnica y los topes de la Ley 1995 de 2019."
     )
 
     # SELECTOR DE MODO DE BÚSQUEDA
@@ -106,7 +106,7 @@ def render_auditor_predio(df: pd.DataFrame):
                     </p>
                 </div>
                 <div style="text-align: right;">
-                    <div style="font-size: 12px; color: {badge_text}; font-weight: bold;">ÍNDICE DE ANOMALÍA NEURONAL</div>
+                    <div style="font-size: 11px; color: {badge_text}; font-weight: bold; text-transform: uppercase;">Índice de Inconsistencia</div>
                     <div style="font-size: 24px; color: {badge_text}; font-weight: 900;">{predio_sel['indice_anomalia_ia']:.1f} / 100</div>
                 </div>
             </div>
@@ -132,10 +132,10 @@ def render_auditor_predio(df: pd.DataFrame):
         st.metric(
             label="Avalúo Catastral 2026",
             value=f"${avaluo_act:,.0f} COP",
-            delta=f"+{desv_avaluo:.1f}% vs IA Justo",
+            delta=f"+{desv_avaluo:.1f}% vs Tasación Justa",
             delta_color="inverse" if desv_avaluo > 15 else "normal"
         )
-        st.caption(f"Valor justo IA: **${avaluo_ia:,.0f} COP**")
+        st.caption(f"Valor técnico justo: **${avaluo_ia:,.0f} COP**")
 
     with m2:
         st.metric(
@@ -144,7 +144,7 @@ def render_auditor_predio(df: pd.DataFrame):
             delta=f"+${sobrecosto:,.0f} COP sobrecosto" if sobrecosto > 0 else "Sin sobrecosto",
             delta_color="inverse" if sobrecosto > 0 else "normal"
         )
-        st.caption(f"Impuesto justo IA: **${imp_ia:,.0f} COP**")
+        st.caption(f"Impuesto técnico justo: **${imp_ia:,.0f} COP**")
 
     with m3:
         st.metric(
@@ -179,15 +179,15 @@ def render_auditor_predio(df: pd.DataFrame):
             name="Impuesto Facturado 2026",
             x=["Impuesto Predial ($ COP)"],
             y=[imp_act],
-            marker_color="#DC2626" if imp_act > imp_ia else "#2563EB",
+            marker_color="#DC2626" if imp_act > imp_ia else "#15803D",
             text=[f"${imp_act:,.0f}"],
             textposition="auto"
         ))
         fig_comp.add_trace(go.Bar(
-            name="Modelo Justo IA (IAAO R²=0.974)",
+            name="Avalúo Técnico Justo (IAAO)",
             x=["Impuesto Predial ($ COP)"],
             y=[imp_ia],
-            marker_color="#16A34A",
+            marker_color="#15803D",
             text=[f"${imp_ia:,.0f}"],
             textposition="auto"
         ))
@@ -195,7 +195,7 @@ def render_auditor_predio(df: pd.DataFrame):
             name="Tope Máximo Ley 1995 (+50%)",
             x=["Impuesto Predial ($ COP)"],
             y=[techo_ley_1995],
-            marker_color="#F59E0B",
+            marker_color="#EAB308",
             text=[f"${techo_ley_1995:,.0f}"],
             textposition="auto"
         ))
@@ -209,7 +209,7 @@ def render_auditor_predio(df: pd.DataFrame):
         st.plotly_chart(fig_comp, use_container_width=True)
 
     with gcol2:
-        st.markdown("#### Descomposición Causal del Sobrecosto (SHAP XAI)")
+        st.markdown("#### Factores Determinantes del Sobrecosto")
 
         # Estimación proporcional de contribución de factores al sobrecosto
         factores = []
@@ -262,17 +262,19 @@ def render_auditor_predio(df: pd.DataFrame):
 
     # ACCIÓN CONCRETA: GENERACIÓN Y DESCARGA DE PDF
     st.markdown("---")
-    st.markdown("#### Documento Legal de Reclamación")
+    st.markdown("#### Documento Formal de Reclamación")
     st.markdown(
-        "Genere la Ficha Técnica Pericial en formato PDF. Este documento incluye los datos del inmueble, "
-        "el cálculo del sobrecosto, el soporte técnico de IA y los artículos de la Ley 1995 de 2019 "
-        "para radicar como anexo técnico a su reclamo o Derecho de Petición ante la Secretaría de Hacienda."
+        "Descargue el Dictamen Pericial Oficial en formato PDF estructurado por los investigadores "
+        "**Santiago Buendía y Jorge Doncel**. Este documento incluye la individualización del predio, "
+        "el cálculo del exceso en cobro y los fundamentos de la Ley 1995 de 2019 para radicar formalmente "
+        "ante la Alcaldía Municipal de Cajicá o la Personería."
     )
 
     pdf_bytes = generate_audit_pdf(predio_sel.to_dict())
     st.download_button(
-        label=f"Descargar Dictamen Pericial Oficial en PDF (NPN: {predio_sel['codigo_predial_npn'][:12]}...)",
+        label=f"📥 Descargar Dictamen Pericial Oficial en PDF (NPN: {predio_sel['codigo_predial_npn'][:12]}...)",
         data=pdf_bytes,
         file_name=f"Dictamen_Pericial_Predial_Cajica_{predio_sel['codigo_predial_npn'][:16]}.pdf",
-        mime="application/pdf"
+        mime="application/pdf",
+        type="primary"
     )

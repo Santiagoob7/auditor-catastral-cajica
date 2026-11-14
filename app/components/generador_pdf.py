@@ -12,9 +12,9 @@ def render_generador_pdf(df: pd.DataFrame):
     """Renderiza el generador y gestor de reclamaciones técnicas en PDF."""
     st.subheader("Generador de Dictámenes Periciales y Recursos Administrativos")
     st.markdown(
-        "Emita el dictamen técnico pericial oficial en formato PDF para cualquier predio de Cajicá. "
-        "Este documento cuenta con validez legal fundamentada en la Ley 1995 de 2019, el Código Contencioso Administrativo "
-        "(CPACA) y la Resolución IGAC 1040 de 2023."
+        "Emita el dictamen técnico pericial oficial en formato PDF para cualquier predio de Cajicá, estructurado "
+        "bajo la investigación de **Santiago Buendía y Jorge Doncel**. Este documento cuenta con validez legal fundamentada "
+        "en la Ley 1995 de 2019, el Código Contencioso Administrativo (CPACA) y la Resolución IGAC 1040 de 2023."
     )
 
     # GUÍA DE ATENCIÓN CIUDADANA (RUTA DEL RECLAMO)
@@ -77,7 +77,7 @@ def render_generador_pdf(df: pd.DataFrame):
             - **Estrato:** Estrato {row_sel['estrato']} | **Condición:** {row_sel['condicion_propiedad']}
             - **Área Terreno:** {row_sel['area_terreno_m2']:,.1f} m² | **Área Construida:** {row_sel['area_construida_m2']:,.1f} m²
             - **Destino Asignado:** `{row_sel['destino_economico_asignado']}` (Vocación real: `{row_sel['destino_economico_original']}`)
-            - **Nivel de Alerta:** **{row_sel['semaforo_alerta']}** (Índice de Anomalía: {row_sel['indice_anomalia_ia']:.1f}/100)
+            - **Nivel de Alerta:** **{row_sel['semaforo_alerta']}** (Índice de Inconsistencia: {row_sel['indice_anomalia_ia']:.1f}/100)
             - **Diagnóstico Técnico:** *{row_sel['justificacion_ia']}*
             """
         )
@@ -85,7 +85,7 @@ def render_generador_pdf(df: pd.DataFrame):
     with pcol2:
         st.markdown(
             f"""
-            | Concepto | Facturado 2026 | Modelo Justo IA | Exceso |
+            | Concepto | Facturado 2026 | Tasación Justa | Exceso Cobrado |
             | :--- | :--- | :--- | :--- |
             | **Avalúo** | {format_cop(row_sel['avaluo_catastral_actual'])} | {format_cop(row_sel['avaluo_esperado_ia'])} | +{format_cop(row_sel['sobrecosto_avaluo_cop'])} |
             | **Impuesto** | {format_cop(row_sel['impuesto_liquidado_actual'])} | {format_cop(row_sel['impuesto_esperado_ia'])} | **+{format_cop(row_sel['sobrecosto_impuesto_cop'])}** |
@@ -100,7 +100,7 @@ def render_generador_pdf(df: pd.DataFrame):
     dcol1, dcol2 = st.columns([6, 6])
     with dcol1:
         st.download_button(
-            label="DESCARGAR DICTAMEN PERICIAL EN PDF (FORMATO OFICIAL)",
+            label="📥 DESCARGAR DICTAMEN PERICIAL EN PDF (FORMATO OFICIAL)",
             data=pdf_bytes,
             file_name=f"Reclamacion_Predial_Cajica_{row_sel['codigo_predial_npn']}.pdf",
             mime="application/pdf",

@@ -99,10 +99,10 @@ def render_mapa_territorial(df: pd.DataFrame):
                 veredas_geojson,
                 name="Límites de Veredas",
                 style_function=lambda feature: {
-                    "fillColor": "#3B82F6",
-                    "color": "#1E3A8A",
-                    "weight": 1.5,
-                    "fillOpacity": 0.08,
+                    "fillColor": "#15803D",
+                    "color": "#0B3B24",
+                    "weight": 2.0,
+                    "fillOpacity": 0.09,
                 },
                 tooltip=folium.GeoJsonTooltip(
                     fields=["NOMBRE"],
@@ -136,23 +136,23 @@ def render_mapa_territorial(df: pd.DataFrame):
                 fill_color = "#F59E0B"
                 radius = 4
             else:
-                color = "#16A34A"
+                color = "#15803D"
                 fill_color = "#22C55E"
                 radius = 3.5
 
             popup_html = f"""
             <div style="font-family: Arial, sans-serif; width: 260px; font-size: 12px;">
-                <h4 style="margin: 0 0 6px 0; color: #1E3A8A;"><b>Predio: {row['codigo_predial_npn'][:16]}...</b></h4>
+                <h4 style="margin: 0 0 6px 0; color: #0B3B24;"><b>Predio: {row['codigo_predial_npn'][:16]}...</b></h4>
                 <div style="background: {'#FEE2E2' if semaforo=='ROJO' else ('#FEF3C7' if semaforo=='AMARILLO' else '#DCFCE7')}; 
                             padding: 4px 8px; border-radius: 4px; font-weight: bold; color: {color}; margin-bottom: 6px;">
-                    ESTADO: {semaforo} (Anomalía: {row['indice_anomalia_ia']:.1f}/100)
+                    ESTADO: {semaforo} (Inconsistencia: {row['indice_anomalia_ia']:.1f}/100)
                 </div>
                 <b>Vereda:</b> {row['vereda_barrio']} ({row['sector']})<br/>
                 <b>Destino:</b> {row['destino_economico_asignado']}<br/>
                 <b>Avalúo Facturado:</b> ${row['avaluo_catastral_actual']:,.0f} COP<br/>
-                <b>Avalúo Justo IA:</b> ${row['avaluo_esperado_ia']:,.0f} COP<br/>
+                <b>Tasación Justa:</b> ${row['avaluo_esperado_ia']:,.0f} COP<br/>
                 <b>Impuesto Facturado:</b> ${row['impuesto_liquidado_actual']:,.0f} COP<br/>
-                <b>Impuesto Justo IA:</b> ${row['impuesto_esperado_ia']:,.0f} COP<br/>
+                <b>Impuesto Justo:</b> ${row['impuesto_esperado_ia']:,.0f} COP<br/>
                 <hr style="margin: 6px 0;"/>
                 <span style="color: #DC2626; font-weight: bold;">Sobrecosto: +${row['sobrecosto_impuesto_cop']:,.0f} COP (+{row['desviacion_avaluo_ia_pct']:.1f}%)</span><br/>
                 <small style="color: #64748B;">{row['justificacion_ia']}</small>

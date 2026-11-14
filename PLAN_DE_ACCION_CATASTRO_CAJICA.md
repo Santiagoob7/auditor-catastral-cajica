@@ -103,7 +103,7 @@
 - [X] **4.1. Extracción de estadísticas agregadas de Cajicá:**
   - Consolidado en `presentacion/ESTADISTICAS_FORENSES_CLAVE.md`: 3.924 predios en alerta roja (13.8%), 511 hectáreas rurales comprometidas, sobrecosto acumulado de $56.944 millones y el 69.4% de la carga fiscal radicada en el sector rural.
 - [X] **4.2. Elaboración del Guion de Presentación (Pitch de 10 minutos):**
-  - Consolidado en `presentacion/GUION_PITCH_10_MINUTOS_CONCEJO_CAJICA.md`: estructura minuto a minuto adaptada al estudiante de UniSabana ante el Concejo Municipal con apertura humana, demostración técnica en vivo y propuesta de Acuerdo Municipal.
+  - Consolidado en `presentacion/GUION_PITCH_10_MINUTOS_CONCEJO_CAJICA.md`: estructura minuto a minuto adaptada a los investigadores Santiago Buendía y Jorge Doncel ante el Concejo Municipal con apertura humana, demostración técnica en vivo y propuesta de Acuerdo Municipal.
 - [X] **4.3. Preparación del Banco de Respuestas Técnicas y Legales:**
   - Consolidado en `presentacion/BANCO_PREGUNTAS_Y_RESPUESTAS_DEFENSA.md`: 6 respuestas contundentes ante objeciones jurídicas, metodológicas, presupuestales y políticas.
 - [X] **4.4. Documento Ejecutivo de Entrega (Policy Brief):**

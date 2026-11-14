@@ -42,19 +42,19 @@ def generate_audit_pdf(row: dict) -> bytes:
         "DocTitle",
         parent=styles["Heading1"],
         fontName="Helvetica-Bold",
-        fontSize=13,
-        leading=16,
+        fontSize=12.5,
+        leading=15,
         alignment=TA_CENTER,
-        textColor=colors.HexColor("#0F172A")
+        textColor=colors.HexColor("#0B3B24")
     )
     subtitle_style = ParagraphStyle(
         "DocSubTitle",
         parent=styles["Normal"],
         fontName="Helvetica",
-        fontSize=8.5,
-        leading=12,
+        fontSize=8,
+        leading=11,
         alignment=TA_CENTER,
-        textColor=colors.HexColor("#475569")
+        textColor=colors.HexColor("#334155")
     )
     section_style = ParagraphStyle(
         "SectionHeader",
@@ -62,7 +62,7 @@ def generate_audit_pdf(row: dict) -> bytes:
         fontName="Helvetica-Bold",
         fontSize=9.5,
         leading=13,
-        textColor=colors.HexColor("#1E3A8A"),
+        textColor=colors.HexColor("#166534"),
         spaceBefore=6,
         spaceAfter=3
     )
@@ -103,15 +103,20 @@ def generate_audit_pdf(row: dict) -> bytes:
 
     story = []
 
-    # ENCABEZADO INSTITUCIONAL
-    story.append(Paragraph("SISTEMA DE AUDITORÍA CATASTRAL INDEPENDIENTE DE CAJICÁ", title_style))
-    story.append(Paragraph("DICTAMEN TÉCNICO-PERICIAL Y SOLICITUD DE REVISIÓN DE AVALÚO E IMPUESTO PREDIAL", title_style))
+    # ENCABEZADO INSTITUCIONAL - MUNICIPIO DE CAJICÁ
+    story.append(Paragraph("AUDITORÍA PREDIAL CIUDADANA • MUNICIPIO DE CAJICÁ", title_style))
+    story.append(Paragraph("DICTAMEN TÉCNICO-PERICIAL Y SOLICITUD FORMAL DE REVISIÓN CATASTRAL", title_style))
+    story.append(Spacer(1, 2))
+    story.append(Paragraph(
+        "<b>Investigación y Peritaje Técnico:</b> Santiago Buendía & Jorge Doncel",
+        subtitle_style
+    ))
     story.append(Paragraph(
         "Fundamento Legal: Ley 1995 de 2019 (Art. 2) | Ley 1437 de 2011 (CPACA) | Res. IGAC 1040 de 2023 | Acuerdo Municipal 12 de 2020",
         subtitle_style
     ))
     story.append(Spacer(1, 4))
-    story.append(HRFlowable(width="100%", thickness=1.5, color=colors.HexColor("#1E3A8A"), spaceBefore=2, spaceAfter=6))
+    story.append(HRFlowable(width="100%", thickness=2, color=colors.HexColor("#15803D"), spaceBefore=2, spaceAfter=6))
 
     # METADATOS DEL DOCUMENTO
     fecha_actual = datetime.now().strftime("%d de %B de %Y")
@@ -205,19 +210,19 @@ def generate_audit_pdf(row: dict) -> bytes:
 
     t_fin = Table(data_financiera, colWidths=[150, 130, 130, 130])
     t_fin.setStyle(TableStyle([
-        ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor("#1E3A8A")),
+        ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor("#166534")),
         ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
-        ('BOX', (0, 0), (-1, -1), 0.5, colors.HexColor("#1E3A8A")),
+        ('BOX', (0, 0), (-1, -1), 0.5, colors.HexColor("#166534")),
         ('INNERGRID', (0, 0), (-1, -1), 0.5, colors.HexColor("#E2E8F0")),
-        ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.HexColor("#FFFFFF"), colors.HexColor("#F8FAFC")]),
+        ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.HexColor("#FFFFFF"), colors.HexColor("#F8FAF8")]),
         ('TOPPADDING', (0, 0), (-1, -1), 2.5),
         ('BOTTOMPADDING', (0, 0), (-1, -1), 2.5),
     ]))
     story.append(t_fin)
     story.append(Spacer(1, 6))
 
-    # 3. HALLAZGOS Y EVIDENCIA PERICIAL DE INTELIGENCIA ARTIFICIAL
-    story.append(Paragraph("3. DICTAMEN DE IRREGULARIDAD CATASTRAL Y EVIDENCIA ALGORÍTMICA", section_style))
+    # 3. HALLAZGOS Y EVIDENCIA TÉCNICA PERICIAL
+    story.append(Paragraph("3. DICTAMEN DE IRREGULARIDAD CATASTRAL Y EVIDENCIA TÉCNICA", section_style))
 
     semaforo = row.get("semaforo_alerta", "VERDE")
     indice_anomalia = float(row.get("indice_anomalia_ia", 0))
@@ -228,9 +233,9 @@ def generate_audit_pdf(row: dict) -> bytes:
     border_color = "#DC2626" if semaforo == "ROJO" else ("#D97706" if semaforo == "AMARILLO" else "#16A34A")
 
     box_data = [
-        [Paragraph(f"<b>NIVEL DE RIESGO: {semaforo} | ÍNDICE DE ANOMALÍA NEURONAL: {indice_anomalia:.1f}/100</b>", alert_style)],
-        [Paragraph(f"<b>Tipología Forense:</b> {inconsistencia} &nbsp;&nbsp;|&nbsp;&nbsp; <b>Diagnóstico del Sistema:</b> {justificacion}", body_style)],
-        [Paragraph("<b>Sustento Algorítmico:</b> El modelo XGBoost calibrado bajo estándares IAAO (R²=0.9744) y la Red Neuronal Autoencoder (PyTorch) determinaron que este predio exhibe una desproporción estadística anómala respecto al clúster homogéneo de su vereda, vulnerando los principios de equidad horizontal y vertical.", body_style)]
+        [Paragraph(f"<b>NIVEL DE ALERTA: {semaforo} | ÍNDICE DE DESVIACIÓN TÉCNICA: {indice_anomalia:.1f}/100</b>", alert_style)],
+        [Paragraph(f"<b>Tipología Forense:</b> {inconsistencia} &nbsp;&nbsp;|&nbsp;&nbsp; <b>Dictamen Técnico:</b> {justificacion}", body_style)],
+        [Paragraph("<b>Sustento Metodológico:</b> La auditoría pericial desarrollada por los investigadores Santiago Buendía y Jorge Doncel, calibrada bajo estándares internacionales IAAO (R²=0.9744) y análisis multivariado, determinó que este inmueble exhibe una desproporción estadística anómala respecto al clúster homogéneo de su vereda, vulnerando los principios constitucionales de equidad horizontal y vertical.", body_style)]
     ]
     t_box = Table(box_data, colWidths=[540])
     t_box.setStyle(TableStyle([
@@ -287,6 +292,11 @@ def generate_audit_pdf(row: dict) -> bytes:
         ('BACKGROUND', (1, 0), (1, 0), colors.HexColor("#F1F5F9")),
     ]))
     story.append(KeepTogether([t_firma]))
+    story.append(Spacer(1, 8))
+    story.append(Paragraph(
+        "<font size='6.5' color='#64748B'>Expediente Pericial Ciudadano • Investigación y Modelado Técnico: <b>Santiago Buendía & Jorge Doncel</b> • Municipio de Cajicá, Cundinamarca • Vigencia Fiscal 2026</font>",
+        ParagraphStyle("CreditosDoc", parent=styles["Normal"], alignment=TA_CENTER)
+    ))
 
     doc.build(story)
     pdf_bytes = buffer.getvalue()

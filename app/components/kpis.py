@@ -8,27 +8,31 @@ import pandas as pd
 
 
 def render_header():
-    """Renderiza el encabezado principal de la aplicación."""
+    """Renderiza el encabezado principal de la aplicación con identidad municipal de Cajicá."""
     st.markdown(
         """
-        <div style="background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 50%, #1E40AF 100%); 
-                    padding: 24px; border-radius: 12px; margin-bottom: 24px; color: white; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
+        <div style="background: linear-gradient(135deg, #0F4C2E 0%, #15803D 55%, #166534 100%); 
+                    padding: 22px 26px; border-radius: 12px; margin-bottom: 22px; color: white; 
+                    box-shadow: 0 4px 12px rgba(15, 76, 46, 0.15); border-bottom: 4px solid #EAB308;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
                 <div>
-                    <span style="background: #3B82F6; color: white; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">
-                        AUDITORÍA CATASTRAL INDEPENDIENTE • SABANA CENTRO
+                    <span style="background: #FEF08A; color: #854D0E; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">
+                        🏛️ AUDITORÍA CATASTRAL INDEPENDIENTE • MUNICIPIO DE CAJICÁ
                     </span>
-                    <h1 style="color: white; margin: 10px 0 6px 0; font-size: 28px; font-weight: 800;">
-                        Auditor Catastral Inteligente de Cajicá
+                    <h1 style="color: white; margin: 8px 0 4px 0; font-size: 26px; font-weight: 800;">
+                        Plataforma de Auditoría Predial Ciudadana
                     </h1>
-                    <p style="color: #94A3B8; margin: 0; font-size: 14px; max-width: 800px;">
-                        Sistema forense de Inteligencia Artificial para la detección de sobrecostos, inequidades y reclasificaciones erróneas en el Impuesto Predial Unificado de Cajicá.
+                    <p style="color: #D1FAE5; margin: 0 0 6px 0; font-size: 13.5px; max-width: 820px;">
+                        Herramienta técnica y pericial para la identificación de cobros desproporcionados, verificación de topes de la Ley 1995 de 2019 y generación formal de recursos administrativos.
                     </p>
+                    <div style="font-size: 12px; color: #FEF08A; font-weight: 600;">
+                        <i class="bi bi-person-check-fill" style="margin-right: 4px;"></i>Investigación y Desarrollo Técnico: <b>Santiago Buendía & Jorge Doncel</b>
+                    </div>
                 </div>
-                <div style="text-align: right; background: rgba(255,255,255,0.08); padding: 10px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
-                    <div style="font-size: 11px; color: #94A3B8; font-weight: 600;">ALCANCE DEL ESTUDIO</div>
-                    <div style="font-size: 18px; color: #38BDF8; font-weight: 800;">28.500 PREDIOS</div>
-                    <div style="font-size: 11px; color: #E2E8F0;">Vigencia Fiscal 2026 • 100% Local</div>
+                <div style="text-align: right; background: rgba(0,0,0,0.18); padding: 12px 18px; border-radius: 10px; border: 1px solid rgba(250, 204, 21, 0.4);">
+                    <div style="font-size: 11px; color: #D1FAE5; font-weight: 600;">COBERTURA MUNICIPAL</div>
+                    <div style="font-size: 22px; color: #FDE047; font-weight: 900;">28.500 PREDIOS</div>
+                    <div style="font-size: 11px; color: #FEF9C3;">Vigencia Fiscal 2026 • 100% Auditado</div>
                 </div>
             </div>
         </div>
