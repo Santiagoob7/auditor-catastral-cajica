@@ -48,21 +48,51 @@ def render_auditor_predio(df: pd.DataFrame):
     elif npn_input:
         npn_a_buscar = npn_input
 
-    # Si aún no ha seleccionado nada, tomar por defecto el primer predio en alerta roja con mayor sobrecosto
+    # Si el usuario no ha ingresado ningún código ni seleccionado caso demo, mostrar pantalla de bienvenida
     if not npn_a_buscar:
-        top_rojo = df[df["semaforo_alerta"] == "ROJO"].sort_values(by="sobrecosto_impuesto_cop", ascending=False).iloc[0]
-        predio_sel = top_rojo
-    else:
-        # Buscar en el dataset
-        match = df[(df["codigo_predial_npn"] == npn_a_buscar) | (df["codigo_anterior"] == npn_a_buscar)]
-        if len(match) == 0:
-            # Buscar por coincidencia parcial
-            match = df[df["codigo_predial_npn"].str.contains(npn_a_buscar, case=False, na=False)]
+        st.markdown("---")
+        st.markdown(
+            """
+            <div style="background-color: #F8FAF8; border: 1.5px dashed #CBD5E1; border-radius: 12px; padding: 36px 20px; text-align: center; margin-top: 15px;">
+                <div style="font-size: 42px; margin-bottom: 12px;">🔎</div>
+                <h3 style="color: #15803D; margin-bottom: 8px; font-weight: 700;">Consulte y Audite su Predio</h3>
+                <p style="color: #4B5563; font-size: 15px; max-width: 650px; margin: 0 auto 20px auto; line-height: 1.6;">
+                    Ingrese arriba el <b>Código Predial Nacional (30 dígitos)</b> o código anterior que aparece en su factura del impuesto predial, 
+                    o seleccione uno de los <b>casos representativos</b> para ver una auditoría en vivo.
+                </p>
+                <div style="display: inline-flex; gap: 15px; justify-content: center; flex-wrap: wrap; text-align: left;">
+                    <div style="background: white; border: 1px solid #E2E8F0; padding: 12px 18px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); max-width: 200px;">
+                        <span style="font-size: 20px;">📋</span>
+                        <div style="font-weight: 600; color: #1F2937; margin-top: 4px; font-size: 13px;">1. Digite su Código</div>
+                        <div style="color: #6B7280; font-size: 12px;">Lo encuentra en la parte superior de su factura.</div>
+                    </div>
+                    <div style="background: white; border: 1px solid #E2E8F0; padding: 12px 18px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); max-width: 200px;">
+                        <span style="font-size: 20px;">⚖️</span>
+                        <div style="font-weight: 600; color: #1F2937; margin-top: 4px; font-size: 13px;">2. Verifique la Ley</div>
+                        <div style="color: #6B7280; font-size: 12px;">Comprobamos topes de Ley 1995 y consistencia física.</div>
+                    </div>
+                    <div style="background: white; border: 1px solid #E2E8F0; padding: 12px 18px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); max-width: 200px;">
+                        <span style="font-size: 20px;">📄</span>
+                        <div style="font-weight: 600; color: #1F2937; margin-top: 4px; font-size: 13px;">3. Descargue el PDF</div>
+                        <div style="color: #6B7280; font-size: 12px;">Oficio formal listo para radicar su reclamación.</div>
+                    </div>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+        return
 
-        if len(match) == 0:
-            st.error(f"No se encontró ningún predio con el identificador '{npn_a_buscar}'. Verifique el código ingresado.")
-            return
-        predio_sel = match.iloc[0]
+    # Buscar en el dataset
+    match = df[(df["codigo_predial_npn"] == npn_a_buscar) | (df["codigo_anterior"] == npn_a_buscar)]
+    if len(match) == 0:
+        # Buscar por coincidencia parcial
+        match = df[df["codigo_predial_npn"].str.contains(npn_a_buscar, case=False, na=False)]
+
+    if len(match) == 0:
+        st.error(f"❌ No se encontró ningún predio con el identificador '{npn_a_buscar}'. Verifique el código ingresado en su factura.")
+        return
+    predio_sel = match.iloc[0]
 
     # RENDERIZADO DEL PERITAJE
     st.markdown("---")
