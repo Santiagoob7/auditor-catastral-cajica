@@ -100,7 +100,7 @@ def render_generador_pdf(df: pd.DataFrame):
     dcol1, dcol2 = st.columns([6, 6])
     with dcol1:
         st.download_button(
-            label="📥 DESCARGAR DICTAMEN PERICIAL EN PDF (FORMATO OFICIAL)",
+            label="DESCARGAR DICTAMEN PERICIAL EN PDF (FORMATO OFICIAL)",
             data=pdf_bytes,
             file_name=f"Reclamacion_Predial_Cajica_{row_sel['codigo_predial_npn']}.pdf",
             mime="application/pdf",

@@ -18,7 +18,7 @@ def render_header():
                 <div>
                     <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
                         <span style="background: #FEF08A; color: #854D0E; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 800; letter-spacing: 0.5px;">
-                            🏛️ MUNICIPIO DE CAJICÁ
+                            MUNICIPIO DE CAJICÁ
                         </span>
                         <span style="color: #6B7280; font-size: 12px; font-weight: 600;">Vigencia Fiscal 2026</span>
                     </div>

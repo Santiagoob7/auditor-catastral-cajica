@@ -54,7 +54,9 @@ def render_auditor_predio(df: pd.DataFrame):
         st.markdown(
             """
             <div style="background-color: #F8FAF8; border: 1.5px dashed #CBD5E1; border-radius: 12px; padding: 36px 20px; text-align: center; margin-top: 15px;">
-                <div style="font-size: 42px; margin-bottom: 12px;">🔎</div>
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 10px; display: inline-block;">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
                 <h3 style="color: #15803D; margin-bottom: 8px; font-weight: 700;">Consulte y Audite su Predio</h3>
                 <p style="color: #4B5563; font-size: 15px; max-width: 650px; margin: 0 auto 20px auto; line-height: 1.6;">
                     Ingrese arriba el <b>Código Predial Nacional (30 dígitos)</b> o código anterior que aparece en su factura del impuesto predial, 
@@ -62,18 +64,18 @@ def render_auditor_predio(df: pd.DataFrame):
                 </p>
                 <div style="display: inline-flex; gap: 15px; justify-content: center; flex-wrap: wrap; text-align: left;">
                     <div style="background: white; border: 1px solid #E2E8F0; padding: 12px 18px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); max-width: 200px;">
-                        <span style="font-size: 20px;">📋</span>
-                        <div style="font-weight: 600; color: #1F2937; margin-top: 4px; font-size: 13px;">1. Digite su Código</div>
+                        <span style="background: #E2E8F0; color: #334155; font-weight: 800; font-size: 11px; padding: 2px 7px; border-radius: 4px; display: inline-block;">PASO 1</span>
+                        <div style="font-weight: 600; color: #1F2937; margin-top: 6px; font-size: 13px;">Digite su Código</div>
                         <div style="color: #6B7280; font-size: 12px;">Lo encuentra en la parte superior de su factura.</div>
                     </div>
                     <div style="background: white; border: 1px solid #E2E8F0; padding: 12px 18px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); max-width: 200px;">
-                        <span style="font-size: 20px;">⚖️</span>
-                        <div style="font-weight: 600; color: #1F2937; margin-top: 4px; font-size: 13px;">2. Verifique la Ley</div>
+                        <span style="background: #E2E8F0; color: #334155; font-weight: 800; font-size: 11px; padding: 2px 7px; border-radius: 4px; display: inline-block;">PASO 2</span>
+                        <div style="font-weight: 600; color: #1F2937; margin-top: 6px; font-size: 13px;">Verifique la Ley</div>
                         <div style="color: #6B7280; font-size: 12px;">Comprobamos topes de Ley 1995 y consistencia física.</div>
                     </div>
                     <div style="background: white; border: 1px solid #E2E8F0; padding: 12px 18px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); max-width: 200px;">
-                        <span style="font-size: 20px;">📄</span>
-                        <div style="font-weight: 600; color: #1F2937; margin-top: 4px; font-size: 13px;">3. Descargue el PDF</div>
+                        <span style="background: #E2E8F0; color: #334155; font-weight: 800; font-size: 11px; padding: 2px 7px; border-radius: 4px; display: inline-block;">PASO 3</span>
+                        <div style="font-weight: 600; color: #1F2937; margin-top: 6px; font-size: 13px;">Descargue el PDF</div>
                         <div style="color: #6B7280; font-size: 12px;">Oficio formal listo para radicar su reclamación.</div>
                     </div>
                 </div>
@@ -90,7 +92,7 @@ def render_auditor_predio(df: pd.DataFrame):
         match = df[df["codigo_predial_npn"].str.contains(npn_a_buscar, case=False, na=False)]
 
     if len(match) == 0:
-        st.error(f"❌ No se encontró ningún predio con el identificador '{npn_a_buscar}'. Verifique el código ingresado en su factura.")
+        st.error(f"No se encontró ningún predio con el identificador '{npn_a_buscar}'. Verifique el código ingresado en su factura.")
         return
     predio_sel = match.iloc[0]
 
@@ -200,12 +202,12 @@ def render_auditor_predio(df: pd.DataFrame):
     if sobrecosto > 0 or inc_imp > 50:
         callout_bg = "#FEF2F2"
         callout_border = "#FCA5A5"
-        callout_title = "⚠️ Inconsistencia en Cobro Detectada"
+        callout_title = "Inconsistencia en Cobro Detectada"
         callout_text = f"Su predio presenta un sobrecosto estimado de <b>+{format_cop(sobrecosto)}</b> sobrepasando los topes de la Ley 1995. Tiene pleno derecho legal a radicar su reclamación."
     else:
         callout_bg = "#F0FDF4"
         callout_border = "#BBF7D0"
-        callout_title = "✅ Avalúo y Cobro Consistente"
+        callout_title = "Avalúo y Cobro Consistente"
         callout_text = "El incremento de su predio se encuentra dentro de los parámetros esperados de la ley."
 
     st.markdown(
@@ -226,7 +228,7 @@ def render_auditor_predio(df: pd.DataFrame):
     bcol1, bcol2 = st.columns([7, 5])
     with bcol1:
         st.download_button(
-            label=f"📥 DESCARGAR RECLAMO OFICIAL EN PDF (Predio {predio_sel['codigo_predial_npn'][:12]}...)",
+            label=f"DESCARGAR RECLAMO OFICIAL EN PDF (Predio {predio_sel['codigo_predial_npn'][:12]}...)",
             data=pdf_bytes,
             file_name=f"Reclamacion_Predial_Cajica_{predio_sel['codigo_predial_npn'][:16]}.pdf",
             mime="application/pdf",
@@ -238,7 +240,7 @@ def render_auditor_predio(df: pd.DataFrame):
         st.caption("Documento pericial de 2 páginas listo para imprimir, firmar y radicar formalmente ante la Alcaldía.")
 
     # GUÍA DE 3 PASOS SIMPLES
-    with st.expander("📌 ¿Cómo radicar este documento? (Guía rápida en 3 pasos)", expanded=False):
+    with st.expander("¿Cómo radicar este documento? (Guía en 3 pasos)", expanded=False):
         st.markdown(
             """
             1. **Descarga e imprime** dos copias del archivo PDF generado.
@@ -248,7 +250,7 @@ def render_auditor_predio(df: pd.DataFrame):
         )
 
     # DETALLES TÉCNICOS COLAPSABLES (Para quien quiera profundizar sin saturar la pantalla)
-    with st.expander("📊 Ver análisis técnico detallado, comparativa y desglose de factores", expanded=False):
+    with st.expander("Ver análisis técnico detallado, comparativa y desglose de factores", expanded=False):
         gcol1, gcol2 = st.columns([6, 4])
 
         with gcol1:

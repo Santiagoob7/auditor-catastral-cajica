@@ -140,7 +140,7 @@ def render_simulador_fiscal(df: pd.DataFrame):
 
     # RENDERIZADO DE RESULTADOS DE IMPACTO
     st.markdown("---")
-    st.markdown("#### 🎯 Balance Fiscal y Social del Escenario")
+    st.markdown("#### Balance Fiscal y Social del Escenario")
 
     k1, k2, k3, k4 = st.columns(4)
 

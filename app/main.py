@@ -13,7 +13,6 @@ import numpy as np
 # Configuración de página
 st.set_page_config(
     page_title="Auditoría Predial Ciudadana | Cajicá",
-    page_icon="🏛️",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -162,7 +161,9 @@ def main():
         st.markdown(
             """
             <div style="text-align: center; padding: 10px 0 16px 0; border-bottom: 1px solid #E5E7EB; margin-bottom: 16px;">
-                <div style="font-size: 30px; margin-bottom: 4px;">🏛️</div>
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 4px; display: inline-block;">
+                    <path d="M3 21h18M3 10h18M5 10v11M19 10v11M9 10v11M15 10v11M12 2L2 7h20L12 2z"/>
+                </svg>
                 <h3 style="color: #064E3B; margin: 2px 0; font-size: 16px; font-weight: 800; letter-spacing: 0.5px;">AUDITORÍA PREDIAL</h3>
                 <span style="background: #FEF08A; color: #854D0E; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 4px;">CAJICÁ • 2026</span>
             </div>
@@ -173,10 +174,10 @@ def main():
         menu = st.radio(
             "Seleccione qué desea hacer:",
             [
-                "🔍 Consultar Mi Predio y Descargar PDF",
-                "🗺️ Mapa y Semáforo Veredal",
-                "📊 Balance Municipal y Simulador",
-                "⚖️ Fundamentos Legales"
+                "Consultar Mi Predio y Descargar PDF",
+                "Mapa y Semáforo Veredal",
+                "Balance Municipal y Simulador",
+                "Fundamentos Legales"
             ],
             index=0
         )
@@ -198,17 +199,17 @@ def main():
     render_header()
 
     # ENRUTADOR DE VISTAS (Limpio y directo al grano)
-    if "🔍 Consultar Mi Predio" in menu:
+    if "Consultar Mi Predio" in menu:
         render_auditor_predio(df)
-    elif "🗺️ Mapa" in menu:
+    elif "Mapa" in menu:
         render_mapa_territorial(df)
-    elif "📊 Balance Municipal" in menu:
+    elif "Balance Municipal" in menu:
         st.subheader("Balance Forense Municipal y Simulador Presupuestal")
         st.markdown("Auditoría general sobre los **28.500 predios** de Cajicá y proyección de alivio fiscal.")
         render_global_kpis(kpis)
         st.markdown("---")
         render_simulador_fiscal(df)
-    elif "⚖️ Fundamentos" in menu:
+    elif "Fundamentos" in menu:
         render_metodologia()
 
 
