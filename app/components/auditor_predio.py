@@ -161,8 +161,8 @@ def render_auditor_predio(df: pd.DataFrame):
     with m1:
         st.metric(
             label="Avalúo Catastral 2026",
-            value=f"${avaluo_act:,.0f} COP",
-            delta=f"+{desv_avaluo:.1f}% vs Tasación Justa",
+            value=f"${avaluo_act:,.0f}",
+            delta=f"+{desv_avaluo:.1f}% vs Justo",
             delta_color="inverse" if desv_avaluo > 15 else "normal"
         )
         st.caption(f"Valor técnico justo: **${avaluo_ia:,.0f} COP**")
@@ -170,8 +170,8 @@ def render_auditor_predio(df: pd.DataFrame):
     with m2:
         st.metric(
             label="Impuesto Predial Liquidado",
-            value=f"${imp_act:,.0f} COP",
-            delta=f"+${sobrecosto:,.0f} COP sobrecosto" if sobrecosto > 0 else "Sin sobrecosto",
+            value=f"${imp_act:,.0f}",
+            delta=f"+${sobrecosto:,.0f} sobrecosto" if sobrecosto > 0 else "Sin sobrecosto",
             delta_color="inverse" if sobrecosto > 0 else "normal"
         )
         st.caption(f"Impuesto técnico justo: **${imp_ia:,.0f} COP**")

@@ -56,6 +56,9 @@ st.markdown(
     .stMetric div[data-testid="stMetricValue"] {
         color: #064E3B !important;
         font-weight: 800 !important;
+        font-size: 1.35rem !important;
+        white-space: normal !important;
+        line-height: 1.2 !important;
     }
     /* Botones primarios en verde Cajicá */
     button[kind="primary"] {
