@@ -1,121 +1,96 @@
-# AUDITOR CATASTRAL CIUDADANO DE CAJICÁ
-### Plataforma de Auditoría Forense y Detección de Inconsistencias en el Impuesto Predial
-**Autores e Investigadores:** Santiago Buendía & Jorge Doncel  
-**Ámbito Territorial:** Municipio de Cajicá, Cundinamarca (Colombia)  
-**Vigencia Fiscal Auditada:** 2026 (Universo total: 28.500 predios)  
-**Entorno de Ejecución:** Local y Cloud (Python, Streamlit, Folium, ReportLab)
+# Auditor Catastral Inteligente de Cajicá
+
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.35%2B-FF4B4B?logo=streamlit&logoColor=white)
+![XGBoost](https://img.shields.io/badge/XGBoost-Regressor-189AB4)
+![PyTorch](https://img.shields.io/badge/PyTorch-Autoencoder-EE4C2C?logo=pytorch&logoColor=white)
+![SHAP](https://img.shields.io/badge/XAI-SHAP-6A1B9A)
+![GeoPandas](https://img.shields.io/badge/SIG-GeoPandas%20%7C%20Folium-2E7D32)
+![pytest](https://img.shields.io/badge/Tests-pytest-0A9EDC?logo=pytest&logoColor=white)
+
+Plataforma analítica y de auditoría forense para detectar inconsistencias y sobrecostos en el impuesto predial de **Cajicá, Cundinamarca (vigencia 2026)** sobre un universo de **28.500 predios georreferenciados**.
+
+> **Autores:** David Santiago Buendía Londoño ([@Santiagoob7](https://github.com/Santiagoob7)) y Jorge Doncel ([@gevengood](https://github.com/gevengood))
 
 ---
 
-## 1. INICIO RÁPIDO EN UN SOLO CLIC
+## El problema y la solución
 
-### Para ti o tu compañero de equipo:
-1. Asegúrate de tener instalado **Python 3.10 o superior** (marcando la casilla *"Add python.exe to PATH"*).
-2. Haz **doble clic sobre el archivo ejecutable**:
-   ```
-   INICIAR_SISTEMA.bat
-   ```
-3. **Autodescarga Inteligente:** Si tu compañero no tiene instaladas las librerías (`torch`, `xgboost`, `streamlit`, `folium`, etc.), el script detectará automáticamente los paquetes faltantes, los descargará con `pip install -r requirements.txt` y, al finalizar, **abrirá de manera automática el navegador en [http://localhost:8501](http://localhost:8501)**.
+- **Problema:** Los procesos de actualización catastral pueden generar incrementos desproporcionados en el avalúo y el impuesto predial (especialmente en zonas rurales), difíciles de detectar y sustentar técnicamente para ciudadanos y autoridades locales.
+- **Solución:** Una aplicación web modular que combina **estadística geoespacial**, **IA explicable (SHAP)** y un **motor dual de aprendizaje automático** para:
+  1. Visualizar un semáforo territorial de riesgo en mapas interactivos (Folium + Plotly).
+  2. Auditar predios individuales explicando matemáticamente qué variables dispararon la anomalía.
+  3. Simular escenarios de equidad tributaria y sostenibilidad fiscal.
+  4. Generar dictámenes periciales en PDF listos para revisión jurídica (ReportLab / fpdf2).
 
-*(También puedes iniciarlo desde PowerShell ejecutando `.\iniciar_sistema.ps1` o manualmente con `streamlit run app/main.py`).*
+## Macro-resultados clave
 
----
+| Indicador | Valor |
+| :--- | :--- |
+| Universo auditado | **28.500 predios** (18.525 rurales / 9.975 urbanos) |
+| Modelo supervisado (XGBoost) | **R² = 0.9744** · **MAPE = 9.04%** |
+| Red neuronal profunda (Autoencoder PyTorch) | Loss **L2 = 0.0053** · Índice de Anomalía `0–100` |
+| Predios en alerta crítica | **3.924** (`13.8%` del total) |
+| Sobrecosto estimado acumulado | **COP 56.944 millones** |
 
-## 2. ESTRUCTURA COMPLETA DEL PROYECTO
+## Arquitectura
 
-```
-Cajica_Datos/
-│
-├── INICIAR_SISTEMA.bat                # Lanzador principal por doble clic para Windows
-├── iniciar_sistema.ps1                # Lanzador alternativo en PowerShell
-├── requirements.txt                   # Lista de dependencias del stack tecnológico
-├── PLAN_DE_ACCION_CATASTRO_CAJICA.md  # Roadmap maestro del proyecto (Fases 1 a 4 al 100%)
-├── README.md                          # Manual general de arquitectura y uso
-│
-├── app/                               # Aplicación Web Local en Streamlit
-│   ├── main.py                        # Enrutador principal y configuración de la interfaz
-│   ├── components/                    # Pantallas interactivas modulares
-│   │   ├── kpis.py                    # Encabezado institucional y tarjetas de métricas
-│   │   ├── mapa_territorial.py        # Módulo 1: Semáforo territorial en Folium + Plotly
-│   │   ├── auditor_predio.py          # Módulo 2: Búsqueda individual, SHAP y diagnóstico
-│   │   ├── simulador_fiscal.py        # Módulo 3: Simulador de impacto presupuestal
-│   │   └── generador_pdf.py           # Módulo 4: Generador de dictámenes periciales
-│   └── utils/
-│       ├── data_loader.py             # Carga optimizada con caché (@st.cache_data)
-│       └── pdf_builder.py             # Motor de generación de PDF con ReportLab
-│
-├── data/                              # Repositorio de datos
-│   └── processed/                     # Datasets auditados y maestros
-│       ├── dataset_predial_cajica_maestro.parquet     # Base maestra (28.500 predios)
-│       ├── dataset_predial_cajica_maestro.csv         # Base maestra en CSV
-│       ├── dataset_predial_cajica_auditado_ia.parquet # Base con predicciones y semáforos
-│       ├── dataset_predial_cajica_auditado_ia.csv     # Base auditada en CSV
-│       └── inconsistencias_detectadas.csv            # 3.313 anomalías catalogadas
-│
-├── Fuentes/                           # Datos oficiales y cartografía estatal
-│   ├── Datos_Abiertos/                # CUIPO (MinHacienda), copropiedades, zonas agrarias
-│   ├── IGAC_Geoportal/                # GeoJSON de veredas, centros poblados y límites
-│   ├── Estatuto_Tributario/           # Acuerdo 12 de 2020 (tarifas y sobretasas CAR/Bomberos)
-│   ├── DANE/                          # Proyecciones demográficas de Cajicá
-│   └── Agencia_Catastral_Cundinamarca/# Guía jurídica y Ley 1995 de 2019
-│
-├── models/                            # Modelos de Inteligencia Artificial entrenados
-│   ├── xgboost_avaluo_justo.json      # Modelo supervisado XGBoost (R² = 0.9744)
-│   ├── autoencoder_cajica.pt          # Red Neuronal Profunda PyTorch (Loss L2 = 0.0053)
-│   ├── isolation_forest.joblib        # Benchmark clásico Scikit-Learn
-│   ├── preprocessor.joblib            # Pipeline de escalamiento y codificación OneHot
-│   └── INFORME_EVALUACION_MODELOS_IA.md # Informe técnico con matrices de confusión y curvas ROC
-│
-├── Plan de depuracion/                # Metodología de limpieza y reporte exploratorio
-│   ├── METODOLOGIA_Y_PLAN_DE_DEPURACION_CATASTRAL.md # Normas IAAO y LADM-COL SINIC
-│   └── INFORME_EDA_Y_DEPURACION_INICIAL.md           # Reporte estadístico y EDA
-│
-├── presentacion/                      # Dossier para el Concejo Municipal y Veedurías
-│   ├── GUION_PITCH_10_MINUTOS_CONCEJO_CAJICA.md      # Discurso minuto a minuto
-│   ├── BANCO_PREGUNTAS_Y_RESPUESTAS_DEFENSA.md       # Defensa ante objeciones jurídicas
-│   ├── POLICY_BRIEF_EJECUTIVO_CONCEJALES.md          # Resumen ejecutivo de 2 páginas
-│   └── ESTADISTICAS_FORENSES_CLAVE.md                # Ficha de datos y artículos legales
-│
-└── src/                               # Scripts de ingeniería de datos y entrenamiento
-    ├── data_pipeline.py               # Extracción, cruce espacial y limpieza
-    ├── models_training.py             # Entrenamiento del Motor Dual y cálculo SHAP
-    └── eda_report.py                  # Generación de reportes estadísticos
+```mermaid
+flowchart LR
+    A["Fuentes oficiales<br/>(IGAC, CUIPO, DANE, Acuerdo 12/2020)"] --> B["Pipeline ETL & SIG<br/>(src/data_pipeline.py)"]
+    B --> C[("Dataset Maestro<br/>Parquet / CSV")]
+    C --> D["Motor Dual IA<br/>XGBoost + Autoencoder PyTorch"]
+    D --> E["Explicabilidad<br/>SHAP XAI"]
+    E --> F["Dataset Auditado<br/>(28.500 predios)"]
+    F --> G["App Web Streamlit<br/>(Mapa, Auditor, Simulador, PDF)"]
 ```
 
----
+## Estructura del proyecto
 
-## 3. ARQUITECTURA DE INTELIGENCIA ARTIFICIAL
+```text
+auditor-catastral-cajica/
+├── app/
+│   ├── main.py                      # Enrutador principal de Streamlit
+│   ├── components/                  # Módulos: KPIs, mapa, auditor SHAP, simulador, PDF
+│   └── utils/                       # data_loader.py y pdf_builder.py
+├── data/processed/                  # Datasets maestro y auditado (Parquet / CSV)
+├── Fuentes/                         # Cartografía IGAC, CUIPO, DANE y Estatuto Tributario
+├── models/                          # Modelos entrenados + informe técnico de evaluación
+├── src/                             # Pipeline de datos, entrenamiento y EDA
+├── tests/                           # Pruebas automatizadas con pytest
+├── requirements.txt                 # Dependencias ligeras para despliegue (Streamlit Cloud)
+├── requirements-train.txt           # Dependencias completas para reentrenamiento IA
+└── .env.example                     # Variables opcionales de entorno
+```
 
-El sistema implementa una **arquitectura forense dual** para garantizar máxima precisión y objetividad:
+## Instalación y ejecución
 
-1. **Motor 1 — XGBoost Regressor (Modelo de Avalúo Justo):**
-   - Entrenado sobre predios consistentes para estimar el valor económico legítimo del suelo y las construcciones sin distorsiones especulativas.
-   - **Métricas:** $R^2 = 0.9744$ (explica el 97.4% de la varianza), $MAPE = 9.04\%$ (error medio inferior al 10%).
-2. **Motor 2 — Deep Autoencoder Neuronal (PyTorch):**
-   - Red neuronal profunda (64 $\to$ 32 $\to$ 16 $\to$ 32 $\to$ 64 neuronas) con optimizador AdamW y Dropout.
-   - Calcula el error de reconstrucción cuadrático ($L_2$) que se normaliza en el **Índice de Anomalía Catastral (0 a 100)** para detectar inconsistencias multivariadas invisibles a filtros tradicionales.
-3. **Explicabilidad Forense (SHAP XAI):**
-   - Descompone la contribución individual de cada factor (reclasificación arancelaria, salto de zona homogénea, metraje construido) para que el afectado y los jueces comprendan la causa matemática exacta de la anomalía.
+```bash
+# 1. Clonar el repositorio
+git clone https://github.com/Santiagoob7/auditor-catastral-cajica.git
+cd auditor-catastral-cajica
 
----
+# 2. Crear entorno virtual e instalar dependencias
+python -m venv .venv
+source .venv/bin/activate  # En Windows: .venv\Scripts\activate
+pip install -r requirements.txt
 
-## 4. MACRO-RESULTADOS DE LA AUDITORÍA EN CAJICÁ
+# (Opcional) Si deseas reentrenar los modelos o correr pytest:
+pip install -r requirements-train.txt
 
-* **Universo total analizado:** 28.500 predios georreferenciados (18.525 rurales y 9.975 urbanos).
-* **Recaudo actual liquidado:** $\$35.186$ Millones COP (el **69.4%** lo aporta el sector rural).
-* **Predios en Alerta Crítica (🔴):** **3.924 predios (13.8%)**, de los cuales el **63% están en veredas rurales**.
-* **Sobrecosto acumulado injustificado:** **$\$56.944$ Millones COP** (76.9% concentrado en el campo).
-* **Suelo rural comprometido:** **511.0 Hectáreas** campesinas en alerta roja de ejecución fiscal.
-* **Demostración de Sostenibilidad:** El Simulador Fiscal prueba que es viable proteger a más de **4.800 familias campesinas** con un impacto presupuestal de apenas el **$-0.76\%$**, perfectamente financiable mediante equidad tributaria progresiva.
+# 3. Ejecutar la aplicación
+streamlit run app/main.py
+```
 
----
+### Pruebas automatizadas
 
-## 5. FUNDAMENTACIÓN LEGAL INVOCADA
+```bash
+pytest -q
+```
 
-* **Ley 1995 de 2019, Artículo 2:** Límite infranqueable al incremento del Impuesto Predial Unificado: máximo el IPC + 8 puntos porcentuales, o **máximo 50% para predios rurales y estratos 1 y 2**.
-* **Resolución IGAC 1040 de 2023:** Procedimiento formal para la revisión del avalúo catastral por inconsistencias de formación o actualización.
-* **Constitución Política de Colombia, Artículos 363 y 23:** Principios de equidad, progresividad, capacidad de pago y Derecho Fundamental de Petición.
-* **CPACA (Ley 1437 de 2011), Artículo 137:** Nulidad de liquidaciones tributarias por falsa motivación y expedición irregular.
+## Demostración visual
 
----
-*Investigación y Desarrollo Técnico: Santiago Buendía & Jorge Doncel • Cajicá, Cundinamarca • Octubre de 2026*
+> **Espacio para capturas / GIF:**
+> - `docs/images/mapa-territorial.png` — Semáforo territorial por veredas (Folium + Plotly)
+> - `docs/images/auditor-shap.png` — Diagnóstico individual y explicación SHAP
+> - `docs/images/demo-walkthrough.gif` — Recorrido rápido del simulador fiscal y exportación PDF
